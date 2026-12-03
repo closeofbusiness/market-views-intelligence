@@ -2,7 +2,7 @@
 
 **Live demo:** https://closeofbusiness.github.io/market-views-intelligence/
 
-A concept illustration of one place where the whole bank sees what the market expects and how that is changing: published views on rates, FX, inflation, policy rates and commodities, where forecasts cluster, how far they spread, who sits outside the pack, and the sentence behind each number. In a later phase it would also hold views recorded inside the bank, such as sales call reports and desk emails on what clients think. AI reads and extracts each forecast and view together with its source.
+A concept illustration of one place where a bank can see what the market expects and how that is changing: published views on rates, FX, inflation, policy rates and commodities, where forecasts cluster, how far they spread, who sits outside the pack, and the sentence behind each number. In a later phase it would also hold views recorded inside that bank, such as sales call reports and desk emails on what clients think. AI reads and extracts each forecast and view together with its source.
 
 ## What this is
 

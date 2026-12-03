@@ -40,9 +40,9 @@
     listed.forEach(function (r) { accVals[r.access_class] = 1; regVals[regionOf(r)] = 1; });
     var keep = function (r) { return (fAcc === 'all' || r.access_class === fAcc) && (fStat === 'all' || r.status === fStat) && (fReg === 'all' || regionOf(r) === fReg); };
     var shown = listed.filter(keep);
-    var secs = [['bank', 'Banks (competitor research)'], ['asset_manager', 'Asset managers (client-side research)'], ['insurer', 'Insurers and reinsurers (client-side research)']];
+    var secs = [['bank', 'Banks (sell-side research)'], ['asset_manager', 'Asset managers (buy-side research)'], ['insurer', 'Insurers and reinsurers (buy-side research)']];
     var h = ['<h1>Sources</h1>',
-      '<p class="lede">How much market-view material is published freely on the open web: by competitors (banks), by client-side institutions (asset managers, insurers), and in free podcasts. This is the pool the concept could draw on.</p>',
+      '<p class="lede">How much market-view material is published freely on the open web: by banks, by buy-side institutions (asset managers, insurers), and in free podcasts. This is the pool the concept could draw on.</p>',
       '<div class="tiles tiles-sm">' +
       '<div class="tile static"><span class="tile-k">Institutions listed</span><span class="tile-v">' + listed.length + '</span><span class="tile-s">' + plural(listed.filter(function (r) { return r.section === 'bank'; }).length, 'bank') + ', ' + plural(listed.filter(function (r) { return r.section === 'asset_manager'; }).length, 'asset manager') + ', ' + plural(listed.filter(function (r) { return r.section === 'insurer'; }).length, 'insurer or reinsurer') + '; plus ' + equity.length + ' equity-only houses outside scope</span></div>' +
       '<div class="tile static"><span class="tile-k">Opened and readable on 17 Nov 2026</span><span class="tile-v">' + opened.length + '</span><span class="tile-s">of ' + listed.length + ' listed; page and a recent item read without login</span></div>' +

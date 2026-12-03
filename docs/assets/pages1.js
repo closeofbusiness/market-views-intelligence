@@ -35,13 +35,13 @@
   // the eight user groups
   M.USE_GROUPS = [
     ['Sales', 'What a client and its peers expect before the call, and where the client differs from the Street.'],
-    ['Trading', 'Where views are crowded and where they are split, when deciding hedges on the own book.'],
-    ['Research and strategists', 'What competitors publish, and where our own view differs.'],
+    ['Trading', 'Where views are crowded and where they are split, when deciding hedges on a bank’s own book.'],
+    ['Research and strategists', 'What competitors publish, and where the house view differs.'],
     ['Risk', 'Assumptions and stress scenarios set beside the outside range.'],
     ['Credit', 'Rate, commodity and sector outlooks for reviews.'],
     ['Modelling groups', 'Rate assumptions for leveraged and asset-backed finance models, base and stressed cases.'],
     ['Treasury and ALM', 'Rate and deposit assumptions tested against what the market expects.'],
-    ['Management and strategy', 'Plan assumptions, and one picture of market expectations across the bank.']
+    ['Management and strategy', 'Plan assumptions, and one picture of market expectations across a bank.']
   ];
   M.CLIENT_NOTE = 'A client\u2019s own published research can differ from what the client says in a call, and that difference is a useful data point.';
   var plural = function (n, a, b) { return n + ' ' + (n === 1 ? a : (b || a + 's')); };
@@ -71,7 +71,7 @@
       ['dates', 'Date range', M.fmtDate(M.OLDEST).replace(/^\d+ /, '') + ' – ' + M.fmtDate(M.NEWEST).replace(/^\d+ /, ''), recent + ' of ' + docs.length + ' documents dated within 90 days of the newest (' + M.fmtDate(M.NEWEST) + ')']
     ];
     var h = ['<h1>Overview</h1>',
-      '<p class="lede">One place where the whole bank sees what the market expects and how that is changing. It brings together views published outside the bank and, in a later phase, views recorded inside the bank, such as sales call reports and desk emails on what clients think. AI reads and extracts each forecast and view together with its source. <a href="#/assumption">Open Assumption check</a></p>',
+      '<p class="lede">One place where a bank can see what the market expects and how that is changing. It brings together views published outside a bank and, in a later phase, views recorded inside it, such as sales call reports and desk emails on what clients think. AI reads and extracts each forecast and view together with its source. <a href="#/assumption">Open Assumption check</a></p>',
       '<div class="tiles">' + tiles.map(function (t) {
         return '<button type="button" class="tile" data-tile="' + t[0] + '"><span class="tile-k">' + esc(t[1]) + '</span><span class="tile-v' + (String(t[2]).length > 12 ? ' tv-sm' : '') + '">' + esc(t[2]) + '</span><span class="tile-s">' + esc(t[3]) + '</span></button>';
       }).join('') + '</div>',
