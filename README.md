@@ -18,6 +18,7 @@ A concept illustration of one place where a bank can see what the market expects
 ## What this is not
 
 - Not a market survey. The sample is small and mixes publication dates.
+- Not an employer’s project. It is private and non-commercial, with no link to any employer.
 - Not investment advice.
 - Not affiliated with, or endorsed by, any institution named. Quotations are short excerpts for illustration; the original documents remain the source of record and belong to their publishers.
 
