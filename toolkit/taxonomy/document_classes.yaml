@@ -1,0 +1,14 @@
+# What a downloaded research document can be. Definitions only: the classifier that applies them is yours.
+# The documents in training/ carry the first four.
+version: 1
+classes:
+  forecast_table:
+    definition: A page or table of forecasts for several variables and dates, with little text.
+  long_outlook:
+    definition: 'A monthly, quarterly or yearly outlook: a full view with forecasts and the reasoning behind them.'
+  short_note:
+    definition: A daily or weekly note, or a comment on one event, with or without a forecast.
+  non_english:
+    definition: Research in another language. Read it with a model or a person that knows the language.
+  other:
+    definition: 'Not market research: a disclaimer, a product page, a press release, an event invitation.'

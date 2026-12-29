@@ -1,0 +1,2116 @@
+# Places as research texts name them: a starting point, not a gazetteer.
+# names: match without regard to case, on word boundaries. exact: match as written (codes, acronyms).
+# economies: the five that most variables cover. countries: ISO 3166-1 codes. regions: groups of countries.
+# Georgia the US state and Georgia the country share a name, so neither lists the bare word.
+version: 1
+economies:
+  US:
+    names:
+    - United States
+    - United States of America
+    - America
+    - American
+    - Americans
+    - Federal Reserve
+    - US dollar
+    - U.S. dollar
+    - Alabama
+    - Alaska
+    - Arizona
+    - Arkansas
+    - California
+    - Colorado
+    - Connecticut
+    - Delaware
+    - Florida
+    - Hawaii
+    - Idaho
+    - Illinois
+    - Indiana
+    - Iowa
+    - Kansas
+    - Kentucky
+    - Louisiana
+    - Maine
+    - Maryland
+    - Massachusetts
+    - Michigan
+    - Minnesota
+    - Mississippi
+    - Missouri
+    - Montana
+    - Nebraska
+    - Nevada
+    - New Hampshire
+    - New Jersey
+    - New Mexico
+    - New York
+    - North Carolina
+    - North Dakota
+    - Ohio
+    - Oklahoma
+    - Oregon
+    - Pennsylvania
+    - Rhode Island
+    - South Carolina
+    - South Dakota
+    - Tennessee
+    - Texas
+    - Utah
+    - Vermont
+    - Virginia
+    - Washington
+    - West Virginia
+    - Wisconsin
+    - Wyoming
+    exact:
+    - US
+    - U.S.
+    - USA
+    - Fed
+    - FOMC
+    - USD
+  EA:
+    names:
+    - euro area
+    - eurozone
+    - euro zone
+    - euro
+    - European
+    - Europe
+    - European Central Bank
+    - Eurosystem
+    - euro-area
+    exact:
+    - EA
+    - EU
+    - ECB
+    - EUR
+    - EMU
+  UK:
+    names:
+    - United Kingdom
+    - Britain
+    - Great Britain
+    - British
+    - England
+    - Bank of England
+    - sterling
+    - pound sterling
+    exact:
+    - UK
+    - GB
+    - BoE
+    - BOE
+    - GBP
+  JP:
+    names:
+    - Japan
+    - Japanese
+    - Bank of Japan
+    - Japanese yen
+    - yen
+    exact:
+    - BoJ
+    - BOJ
+    - JPY
+  CN:
+    names:
+    - Chinese
+    - People's Bank of China
+    - renminbi
+    - yuan
+    - Chinese yuan
+    - mainland China
+    exact:
+    - China
+    - PBoC
+    - PBOC
+    - CNY
+    - CNH
+    - PRC
+countries:
+- id: AD
+  names:
+  - Andorra
+  - Andorran
+  - Andorra la Vella
+  exact: []
+- id: AE
+  names:
+  - United Arab Emirates
+  - Emirati
+  - UAE dirham
+  - Central Bank of the UAE
+  exact:
+  - UAE
+  - AED
+  - CBUAE
+- id: AF
+  names:
+  - Afghanistan
+  - Afghan
+  - Da Afghanistan Bank
+  exact:
+  - AFN
+- id: AG
+  names:
+  - Antigua and Barbuda
+  - Antigua
+  - Barbuda
+  - Antiguan
+  exact: []
+- id: AI
+  names:
+  - Anguilla
+  - Anguillan
+  exact: []
+- id: AL
+  names:
+  - Albania
+  - Albanian
+  - Bank of Albania
+  - Albanian lek
+  exact: []
+- id: AM
+  names:
+  - Armenia
+  - Armenian
+  - Central Bank of Armenia
+  - Armenian dram
+  exact: []
+- id: AO
+  names:
+  - Angola
+  - Angolan
+  - Banco Nacional de Angola
+  - Angolan kwanza
+  exact:
+  - AOA
+- id: AQ
+  names:
+  - Antarctica
+  - Antarctic
+  exact: []
+- id: AR
+  names:
+  - Argentina
+  - Argentine
+  - Argentinian
+  - Banco Central de la Republica Argentina
+  - Argentine peso
+  exact:
+  - ARS
+  - BCRA
+- id: AS
+  names:
+  - American Samoa
+  exact: []
+- id: AT
+  names:
+  - Austria
+  - Austrian
+  - Oesterreichische Nationalbank
+  - Austrian National Bank
+  exact:
+  - OeNB
+- id: AU
+  names:
+  - Australia
+  - Australian
+  - Reserve Bank of Australia
+  - Australian dollar
+  exact:
+  - AUD
+  - RBA
+- id: AW
+  names:
+  - Aruba
+  - Aruban
+  - Central Bank of Aruba
+  - Aruban florin
+  exact:
+  - AWG
+- id: AX
+  names:
+  - Aland
+  - Åland
+  - Åland Islands
+  exact: []
+- id: AZ
+  names:
+  - Azerbaijan
+  - Azerbaijani
+  - Azeri
+  - Central Bank of Azerbaijan
+  - Azerbaijani manat
+  exact:
+  - AZN
+- id: BA
+  names:
+  - Bosnia and Herzegovina
+  - Bosnia
+  - Bosnian
+  - Herzegovina
+  - Central Bank of Bosnia and Herzegovina
+  - Bosnian convertible mark
+  exact:
+  - BAM
+- id: BB
+  names:
+  - Barbados
+  - Barbadian
+  - Central Bank of Barbados
+  - Barbados dollar
+  exact:
+  - BBD
+- id: BD
+  names:
+  - Bangladesh
+  - Bangladeshi
+  - Bangladesh Bank
+  - Bangladeshi taka
+  exact:
+  - BDT
+- id: BE
+  names:
+  - Belgium
+  - Belgian
+  - National Bank of Belgium
+  - Nationale Bank van Belgie
+  - Banque nationale de Belgique
+  exact:
+  - NBB
+- id: BF
+  names:
+  - Burkina Faso
+  - Burkinabe
+  - Burkinabé
+  exact: []
+- id: BG
+  names:
+  - Bulgaria
+  - Bulgarian
+  - Bulgarian National Bank
+  - Bulgarian lev
+  exact:
+  - BNB
+- id: BH
+  names:
+  - Bahrain
+  - Bahraini
+  - Central Bank of Bahrain
+  - Bahraini dinar
+  exact:
+  - BHD
+  - CBB
+- id: BI
+  names:
+  - Burundi
+  - Burundian
+  - Bank of the Republic of Burundi
+  - Burundi franc
+  exact:
+  - BIF
+- id: BJ
+  names:
+  - Benin
+  - Beninese
+  exact: []
+- id: BL
+  names:
+  - Saint Barthelemy
+  - Saint Barthélemy
+  - St Barthelemy
+  exact: []
+- id: BM
+  names:
+  - Bermuda
+  - Bermudian
+  - Bermudan
+  - Bermuda Monetary Authority
+  exact:
+  - BMA
+  - BMD
+- id: BN
+  names:
+  - Brunei
+  - Bruneian
+  - Brunei Darussalam
+  - Brunei dollar
+  exact:
+  - BND
+- id: BO
+  names:
+  - Bolivia
+  - Bolivian
+  - Banco Central de Bolivia
+  - Bolivian boliviano
+  exact:
+  - BOB
+- id: BQ
+  names:
+  - Bonaire
+  - Sint Eustatius
+  exact:
+  - Saba
+- id: BR
+  names:
+  - Brazil
+  - Brazilian
+  - Banco Central do Brasil
+  - Central Bank of Brazil
+  - Brazilian real
+  exact:
+  - BRL
+  - BCB
+- id: BS
+  names:
+  - Bahamas
+  - Bahamian
+  - Central Bank of the Bahamas
+  - Bahamian dollar
+  exact:
+  - BSD
+- id: BT
+  names:
+  - Bhutan
+  - Bhutanese
+  - Royal Monetary Authority of Bhutan
+  - Bhutanese ngultrum
+  exact:
+  - BTN
+- id: BV
+  names:
+  - Bouvet Island
+  - Bouvet
+  exact: []
+- id: BW
+  names:
+  - Botswana
+  - Botswana pula
+  - Batswana
+  - Bank of Botswana
+  exact:
+  - BWP
+- id: BY
+  names:
+  - Belarus
+  - Belarusian
+  - Belarussian
+  - National Bank of the Republic of Belarus
+  - Belarusian ruble
+  exact:
+  - BYN
+- id: BZ
+  names:
+  - Belize
+  - Belizean
+  - Central Bank of Belize
+  - Belize dollar
+  exact:
+  - BZD
+- id: CA
+  names:
+  - Canada
+  - Canadian
+  - Bank of Canada
+  - Banque du Canada
+  - Canadian dollar
+  exact:
+  - CAD
+  - BoC
+  - BOC
+- id: CC
+  names:
+  - Cocos Islands
+  - Keeling Islands
+  - Cocos (Keeling) Islands
+  exact: []
+- id: CD
+  names:
+  - Democratic Republic of the Congo
+  - DR Congo
+  - Congo
+  - Congolese
+  - Congo-Kinshasa
+  - Banque Centrale du Congo
+  - Congolese franc
+  exact:
+  - DRC
+  - CDF
+- id: CF
+  names:
+  - Central African Republic
+  - Central African
+  exact: []
+- id: CG
+  names:
+  - Republic of the Congo
+  - Congo-Brazzaville
+  - Congo Brazzaville
+  exact: []
+- id: CH
+  names:
+  - Switzerland
+  - Swiss
+  - Swiss National Bank
+  - Schweizerische Nationalbank
+  - Banque nationale suisse
+  - Swiss franc
+  exact:
+  - CHF
+  - SNB
+- id: CI
+  names:
+  - Ivory Coast
+  - Cote d'Ivoire
+  - Côte d'Ivoire
+  - Ivorian
+  exact: []
+- id: CK
+  names:
+  - Cook Islands
+  - Cook Islander
+  exact: []
+- id: CL
+  names:
+  - Chile
+  - Chilean
+  - Banco Central de Chile
+  - Central Bank of Chile
+  - Chilean peso
+  exact:
+  - CLP
+  - BCCh
+- id: CM
+  names:
+  - Cameroon
+  - Cameroonian
+  - Cameroun
+  exact: []
+- id: CO
+  names:
+  - Colombia
+  - Colombian
+  - Banco de la Republica
+  - Banco de la República
+  - Colombian peso
+  exact:
+  - BanRep
+- id: CR
+  names:
+  - Costa Rica
+  - Costa Rican
+  - Banco Central de Costa Rica
+  - Costa Rican colon
+  exact:
+  - CRC
+  - BCCR
+- id: CU
+  names:
+  - Cuba
+  - Cuban
+  - Banco Central de Cuba
+  - Cuban peso
+  exact:
+  - CUP
+- id: CV
+  names:
+  - Cabo Verde
+  - Cape Verde
+  - Cape Verdean
+  - Cabo Verdean
+  - Banco de Cabo Verde
+  exact:
+  - CVE
+- id: CW
+  names:
+  - Curacao
+  - Curaçao
+  - Curaçaoan
+  exact: []
+- id: CX
+  names:
+  - Christmas Island
+  exact: []
+- id: CY
+  names:
+  - Cyprus
+  - Cypriot
+  - Central Bank of Cyprus
+  exact: []
+- id: CZ
+  names:
+  - Czech Republic
+  - Czechia
+  - Czech
+  - Czech National Bank
+  - Ceska narodni banka
+  - Czech koruna
+  exact:
+  - CZK
+  - CNB
+- id: DE
+  names:
+  - Germany
+  - German
+  - Bundesbank
+  - Deutsche Bundesbank
+  - Bundestag
+  - Bundesrat
+  exact: []
+- id: DJ
+  names:
+  - Djibouti
+  - Djiboutian
+  - Banque Centrale de Djibouti
+  - Djibouti franc
+  exact:
+  - DJF
+- id: DK
+  names:
+  - Denmark
+  - Danish
+  - Danmarks Nationalbank
+  - Danish krone
+  - Danish central bank
+  exact:
+  - DKK
+- id: DM
+  names:
+  - Dominica
+  exact: []
+- id: DO
+  names:
+  - Dominican Republic
+  - Dominican
+  - Banco Central de la Republica Dominicana
+  - Dominican peso
+  exact:
+  - DOP
+- id: DZ
+  names:
+  - Algeria
+  - Algerian
+  - Bank of Algeria
+  - Banque d'Algerie
+  - Algerian dinar
+  exact:
+  - DZD
+- id: EC
+  names:
+  - Ecuador
+  - Ecuadorian
+  - Ecuadorean
+  - Banco Central del Ecuador
+  exact: []
+- id: EE
+  names:
+  - Estonia
+  - Estonian
+  - Eesti Pank
+  - Bank of Estonia
+  exact: []
+- id: EG
+  names:
+  - Egypt
+  - Egyptian
+  - Central Bank of Egypt
+  - Egyptian pound
+  exact:
+  - EGP
+  - CBE
+- id: EH
+  names:
+  - Western Sahara
+  - Sahrawi
+  exact: []
+- id: ER
+  names:
+  - Eritrea
+  - Eritrean
+  - Eritrean nakfa
+  exact:
+  - ERN
+- id: ES
+  names:
+  - Spain
+  - Spanish
+  - Bank of Spain
+  - Banco de Espana
+  - Banco de España
+  exact:
+  - BdE
+- id: ET
+  names:
+  - Ethiopia
+  - Ethiopian
+  - National Bank of Ethiopia
+  - Ethiopian birr
+  exact:
+  - ETB
+- id: FI
+  names:
+  - Finland
+  - Finnish
+  - Bank of Finland
+  - Suomen Pankki
+  exact: []
+- id: FJ
+  names:
+  - Fiji
+  - Fijian
+  - Reserve Bank of Fiji
+  - Fijian dollar
+  exact:
+  - FJD
+  - RBF
+- id: FK
+  names:
+  - Falkland Islands
+  - Falklands
+  - Falkland
+  exact: []
+- id: FM
+  names:
+  - Micronesia
+  - Micronesian
+  - Federated States of Micronesia
+  exact: []
+- id: FO
+  names:
+  - Faroe Islands
+  - Faroe
+  - Faroese
+  exact: []
+- id: FR
+  names:
+  - France
+  - French
+  - Banque de France
+  - Banque centrale de France
+  exact:
+  - BdF
+- id: GA
+  names:
+  - Gabon
+  - Gabonese
+  exact: []
+- id: GD
+  names:
+  - Grenada
+  - Grenadian
+  exact: []
+- id: GE
+  names:
+  - Georgian
+  - National Bank of Georgia
+  - Georgian lari
+  exact:
+  - GEL
+  - NBG
+- id: GF
+  names:
+  - French Guiana
+  - Guyane
+  exact: []
+- id: GG
+  names:
+  - Guernsey Bailiwick
+  - Bailiwick of Guernsey
+  - Guernsey pound
+  exact:
+  - Guernsey
+- id: GH
+  names:
+  - Ghana
+  - Ghanaian
+  - Bank of Ghana
+  - Ghanaian cedi
+  exact:
+  - GHS
+  - BoG
+- id: GI
+  names:
+  - Gibraltar
+  - Gibraltarian
+  - Gibraltar pound
+  exact: []
+- id: GL
+  names:
+  - Greenland
+  - Greenlandic
+  - Greenlander
+  exact: []
+- id: GM
+  names:
+  - Gambia
+  - Gambian
+  - Central Bank of The Gambia
+  - Gambian dalasi
+  exact:
+  - GMD
+- id: GN
+  names:
+  - Guinean
+  - Banque Centrale de la Republique de Guinee
+  - Guinean franc
+  exact:
+  - Guinea
+  - GNF
+- id: GP
+  names:
+  - Guadeloupe
+  - Guadeloupean
+  exact: []
+- id: GQ
+  names:
+  - Equatorial Guinea
+  - Equatoguinean
+  - Equatorial Guinean
+  exact: []
+- id: GR
+  names:
+  - Greece
+  - Greek
+  - Bank of Greece
+  - Hellenic
+  - Hellenic Republic
+  exact: []
+- id: GS
+  names:
+  - South Georgia
+  - South Sandwich Islands
+  exact: []
+- id: GT
+  names:
+  - Guatemala
+  - Guatemalan
+  - Banco de Guatemala
+  - Guatemalan quetzal
+  exact:
+  - GTQ
+- id: GU
+  names:
+  - Guam
+  - Guamanian
+  exact: []
+- id: GW
+  names:
+  - Guinea-Bissau
+  - Guinea Bissau
+  - Bissau-Guinean
+  exact: []
+- id: GY
+  names:
+  - Guyana
+  - Guyanese
+  - Bank of Guyana
+  - Guyanese dollar
+  exact:
+  - GYD
+- id: HK
+  names:
+  - Hong Kong
+  - Hongkonger
+  - Hong Kong Monetary Authority
+  - Hong Kong dollar
+  exact:
+  - HKD
+  - HKMA
+  - HK
+- id: HM
+  names:
+  - Heard Island
+  - McDonald Islands
+  exact: []
+- id: HN
+  names:
+  - Honduras
+  - Honduran
+  - Banco Central de Honduras
+  - Honduran lempira
+  exact:
+  - HNL
+- id: HR
+  names:
+  - Croatia
+  - Croatian
+  - Croatian National Bank
+  - Hrvatska narodna banka
+  exact:
+  - HNB
+- id: HT
+  names:
+  - Haiti
+  - Haitian
+  - Banque de la Republique d'Haiti
+  - Haitian gourde
+  exact:
+  - HTG
+- id: HU
+  names:
+  - Hungary
+  - Hungarian
+  - Magyar Nemzeti Bank
+  - National Bank of Hungary
+  - Hungarian forint
+  exact:
+  - HUF
+  - MNB
+- id: ID
+  names:
+  - Indonesia
+  - Indonesian
+  - Bank Indonesia
+  - Indonesian rupiah
+  exact:
+  - IDR
+  - BI
+- id: IE
+  names:
+  - Ireland
+  - Irish
+  - Central Bank of Ireland
+  - Republic of Ireland
+  exact: []
+- id: IL
+  names:
+  - Israel
+  - Israeli
+  - Bank of Israel
+  - Israeli shekel
+  exact:
+  - ILS
+- id: IM
+  names:
+  - Isle of Man
+  - Manx
+  exact: []
+- id: IN
+  names:
+  - India
+  - Indian
+  - Reserve Bank of India
+  - Indian rupee
+  exact:
+  - INR
+  - RBI
+- id: IO
+  names:
+  - British Indian Ocean Territory
+  - Chagos
+  exact: []
+- id: IQ
+  names:
+  - Iraq
+  - Iraqi
+  - Central Bank of Iraq
+  - Iraqi dinar
+  exact:
+  - IQD
+- id: IR
+  names:
+  - Iran
+  - Iranian
+  - Central Bank of Iran
+  - Iranian rial
+  exact:
+  - IRR
+- id: IS
+  names:
+  - Iceland
+  - Icelandic
+  - Icelander
+  - Central Bank of Iceland
+  - Sedlabanki Islands
+  - Icelandic krona
+  exact:
+  - ISK
+- id: IT
+  names:
+  - Italy
+  - Italian
+  - Bank of Italy
+  - Banca d'Italia
+  exact:
+  - BdI
+- id: JE
+  names:
+  - Jersey Bailiwick
+  - Bailiwick of Jersey
+  - Jersey pound
+  exact:
+  - Jersey
+- id: JM
+  names:
+  - Jamaica
+  - Jamaican
+  - Bank of Jamaica
+  - Jamaican dollar
+  exact:
+  - JMD
+- id: JO
+  names:
+  - Jordanian
+  - Central Bank of Jordan
+  - Jordanian dinar
+  exact:
+  - Jordan
+  - JOD
+  - CBJ
+- id: KE
+  names:
+  - Kenya
+  - Kenyan
+  - Central Bank of Kenya
+  - Kenyan shilling
+  exact:
+  - KES
+  - CBK
+- id: KG
+  names:
+  - Kyrgyzstan
+  - Kyrgyz
+  - Kyrgyzstani
+  - National Bank of the Kyrgyz Republic
+  - Kyrgyzstani som
+  exact:
+  - KGS
+- id: KH
+  names:
+  - Cambodia
+  - Cambodian
+  - National Bank of Cambodia
+  - Cambodian riel
+  exact:
+  - KHR
+- id: KI
+  names:
+  - Kiribati
+  - I-Kiribati
+  exact: []
+- id: KM
+  names:
+  - Comoros
+  - Comorian
+  - Comoran
+  exact: []
+- id: KN
+  names:
+  - Saint Kitts and Nevis
+  - St Kitts and Nevis
+  - Saint Kitts
+  - St Kitts
+  - Nevis
+  exact: []
+- id: KP
+  names:
+  - North Korea
+  - North Korean
+  - DPRK
+  - Democratic People's Republic of Korea
+  - Pyongyang
+  - North Korean won
+  exact:
+  - KPW
+- id: KR
+  names:
+  - South Korea
+  - South Korean
+  - Korea
+  - Korean
+  - Republic of Korea
+  - Bank of Korea
+  - Korean won
+  exact:
+  - KRW
+  - BoK
+  - BOK
+  - ROK
+- id: KW
+  names:
+  - Kuwait
+  - Kuwaiti
+  - Central Bank of Kuwait
+  - Kuwaiti dinar
+  exact:
+  - KWD
+- id: KY
+  names:
+  - Cayman Islands
+  - Cayman
+  - Caymanian
+  - Cayman Islands dollar
+  exact:
+  - KYD
+- id: KZ
+  names:
+  - Kazakhstan
+  - Kazakh
+  - Kazakhstani
+  - National Bank of Kazakhstan
+  - Kazakh tenge
+  - Kazakhstani tenge
+  exact:
+  - KZT
+- id: LA
+  names:
+  - Laos
+  - Lao
+  - Laotian
+  - Lao PDR
+  - Bank of the Lao PDR
+  - Lao kip
+  exact:
+  - LAK
+- id: LB
+  names:
+  - Lebanon
+  - Lebanese
+  - Banque du Liban
+  - Lebanese pound
+  exact:
+  - LBP
+- id: LC
+  names:
+  - Saint Lucia
+  - St Lucia
+  - Saint Lucian
+  exact: []
+- id: LI
+  names:
+  - Liechtenstein
+  - Liechtensteiner
+  exact: []
+- id: LK
+  names:
+  - Sri Lanka
+  - Sri Lankan
+  - Central Bank of Sri Lanka
+  - Sri Lankan rupee
+  exact:
+  - LKR
+  - CBSL
+- id: LR
+  names:
+  - Liberia
+  - Liberian
+  - Central Bank of Liberia
+  - Liberian dollar
+  exact:
+  - LRD
+- id: LS
+  names:
+  - Lesotho
+  - Basotho
+  - Central Bank of Lesotho
+  - Lesotho loti
+  exact:
+  - LSL
+- id: LT
+  names:
+  - Lithuania
+  - Lithuanian
+  - Bank of Lithuania
+  - Lietuvos bankas
+  exact: []
+- id: LU
+  names:
+  - Luxembourg
+  - Luxembourgish
+  - Luxembourger
+  - Banque centrale du Luxembourg
+  exact: []
+- id: LV
+  names:
+  - Latvia
+  - Latvian
+  - Latvijas Banka
+  - Bank of Latvia
+  exact: []
+- id: LY
+  names:
+  - Libya
+  - Libyan
+  - Central Bank of Libya
+  - Libyan dinar
+  exact:
+  - LYD
+- id: MA
+  names:
+  - Morocco
+  - Moroccan
+  - Bank Al-Maghrib
+  - Bank Al Maghrib
+  - Moroccan dirham
+  exact: []
+- id: MC
+  names:
+  - Monaco
+  - Monegasque
+  - Monacan
+  exact: []
+- id: MD
+  names:
+  - Moldova
+  - Moldovan
+  - National Bank of Moldova
+  - Moldovan leu
+  exact:
+  - MDL
+  - NBM
+- id: ME
+  names:
+  - Montenegro
+  - Montenegrin
+  - Central Bank of Montenegro
+  exact:
+  - CBCG
+- id: MF
+  names:
+  - Saint Martin
+  - St Martin
+  exact: []
+- id: MG
+  names:
+  - Madagascar
+  - Malagasy
+  - Banque Centrale de Madagascar
+  - Malagasy ariary
+  exact:
+  - MGA
+- id: MH
+  names:
+  - Marshall Islands
+  - Marshallese
+  exact: []
+- id: MK
+  names:
+  - North Macedonia
+  - Macedonia
+  - Macedonian
+  - National Bank of North Macedonia
+  - Macedonian denar
+  exact:
+  - MKD
+  - NBRNM
+- id: ML
+  names:
+  - Mali
+  - Malian
+  exact: []
+- id: MM
+  names:
+  - Myanmar
+  - Burma
+  - Burmese
+  - Central Bank of Myanmar
+  - Myanmar kyat
+  exact:
+  - MMK
+  - CBM
+- id: MN
+  names:
+  - Mongolia
+  - Mongolian
+  - Bank of Mongolia
+  - Mongolian tugrik
+  exact:
+  - MNT
+- id: MO
+  names:
+  - Macau
+  - Macao
+  - Macanese
+  - Monetary Authority of Macao
+  - Macanese pataca
+  exact:
+  - MOP
+  - AMCM
+- id: MP
+  names:
+  - Northern Mariana Islands
+  - Northern Marianas
+  - CNMI
+  exact: []
+- id: MQ
+  names:
+  - Martinique
+  - Martiniquais
+  exact: []
+- id: MR
+  names:
+  - Mauritania
+  - Mauritanian
+  - Central Bank of Mauritania
+  - Mauritanian ouguiya
+  exact:
+  - MRU
+- id: MS
+  names:
+  - Montserrat
+  - Montserratian
+  exact: []
+- id: MT
+  names:
+  - Malta
+  - Maltese
+  - Central Bank of Malta
+  - Bank Centrali ta' Malta
+  exact: []
+- id: MU
+  names:
+  - Mauritius
+  - Mauritian
+  - Bank of Mauritius
+  - Mauritian rupee
+  exact:
+  - MUR
+  - BoM
+- id: MV
+  names:
+  - Maldives
+  - Maldivian
+  - Maldives Monetary Authority
+  - Maldivian rufiyaa
+  exact:
+  - MVR
+- id: MW
+  names:
+  - Malawi
+  - Malawian
+  - Reserve Bank of Malawi
+  - Malawian kwacha
+  exact:
+  - MWK
+  - RBM
+- id: MX
+  names:
+  - Mexico
+  - Mexican
+  - Banco de Mexico
+  - Banco de México
+  - Bank of Mexico
+  - Mexican peso
+  exact:
+  - MXN
+  - Banxico
+- id: MY
+  names:
+  - Malaysia
+  - Malaysian
+  - Bank Negara Malaysia
+  - Malaysian ringgit
+  exact:
+  - MYR
+  - BNM
+- id: MZ
+  names:
+  - Mozambique
+  - Mozambican
+  - Bank of Mozambique
+  - Mozambican metical
+  exact:
+  - MZN
+- id: NA
+  names:
+  - Namibia
+  - Namibian
+  - Bank of Namibia
+  - Namibian dollar
+  exact:
+  - NAD
+  - BoN
+- id: NC
+  names:
+  - New Caledonia
+  - New Caledonian
+  exact: []
+- id: NE
+  names:
+  - Nigerien
+  - Republic of the Niger
+  exact:
+  - Niger
+- id: NF
+  names:
+  - Norfolk Island
+  - Norfolk Islander
+  exact: []
+- id: NG
+  names:
+  - Nigeria
+  - Nigerian
+  - Central Bank of Nigeria
+  - Nigerian naira
+  exact:
+  - NGN
+  - CBN
+- id: NI
+  names:
+  - Nicaragua
+  - Nicaraguan
+  - Banco Central de Nicaragua
+  - Nicaraguan cordoba
+  exact: []
+- id: NL
+  names:
+  - Netherlands
+  - The Netherlands
+  - Dutch
+  - De Nederlandsche Bank
+  - Dutch central bank
+  exact:
+  - DNB
+  - Holland
+- id: 'NO'
+  names:
+  - Norway
+  - Norwegian
+  - Norges Bank
+  - Norwegian krone
+  exact:
+  - NOK
+- id: NP
+  names:
+  - Nepal
+  - Nepalese
+  - Nepali
+  - Nepal Rastra Bank
+  - Nepalese rupee
+  exact:
+  - NPR
+  - NRB
+- id: NR
+  names:
+  - Nauru
+  - Nauruan
+  exact: []
+- id: NU
+  names:
+  - Niue
+  - Niuean
+  exact: []
+- id: NZ
+  names:
+  - New Zealand
+  - New Zealander
+  - Reserve Bank of New Zealand
+  - New Zealand dollar
+  exact:
+  - NZ
+  - NZD
+  - RBNZ
+  - Kiwi
+- id: OM
+  names:
+  - Oman
+  - Omani
+  - Central Bank of Oman
+  - Omani rial
+  exact:
+  - OMR
+  - CBO
+- id: PA
+  names:
+  - Panamanian
+  - Panamanian balboa
+  exact:
+  - Panama
+  - PAB
+- id: PE
+  names:
+  - Peru
+  - Peruvian
+  - Banco Central de Reserva del Peru
+  - Banco Central de Reserva del Perú
+  - Central Reserve Bank of Peru
+  - Peruvian sol
+  - Peruvian nuevo sol
+  exact:
+  - PEN
+  - BCRP
+- id: PF
+  names:
+  - French Polynesia
+  - Polynesian
+  - Tahiti
+  - CFP franc
+  exact:
+  - XPF
+- id: PG
+  names:
+  - Papua New Guinea
+  - Papua New Guinean
+  - Bank of Papua New Guinea
+  - Papua New Guinean kina
+  exact:
+  - PGK
+  - PNG
+- id: PH
+  names:
+  - Philippines
+  - Philippine
+  - Filipino
+  - Bangko Sentral ng Pilipinas
+  - Philippine peso
+  exact:
+  - PHP
+  - BSP
+- id: PK
+  names:
+  - Pakistan
+  - Pakistani
+  - State Bank of Pakistan
+  - Pakistani rupee
+  exact:
+  - PKR
+  - SBP
+- id: PL
+  names:
+  - Poland
+  - Narodowy Bank Polski
+  - National Bank of Poland
+  - Polish zloty
+  - Polish złoty
+  - Polska
+  exact:
+  - Polish
+  - PLN
+  - NBP
+- id: PM
+  names:
+  - Saint Pierre and Miquelon
+  - Miquelon
+  exact: []
+- id: PN
+  names:
+  - Pitcairn Islands
+  - Pitcairn
+  exact: []
+- id: PR
+  names:
+  - Puerto Rico
+  - Puerto Rican
+  exact: []
+- id: PS
+  names:
+  - Palestine
+  - Palestinian
+  - Palestinian territories
+  - Palestinian Monetary Authority
+  - West Bank
+  - Gaza
+  exact: []
+- id: PT
+  names:
+  - Portugal
+  - Portuguese
+  - Bank of Portugal
+  - Banco de Portugal
+  exact: []
+- id: PW
+  names:
+  - Palau
+  - Palauan
+  exact: []
+- id: PY
+  names:
+  - Paraguay
+  - Paraguayan
+  - Banco Central del Paraguay
+  - Paraguayan guarani
+  exact:
+  - PYG
+- id: QA
+  names:
+  - Qatar
+  - Qatari
+  - Qatar Central Bank
+  - Qatari riyal
+  exact:
+  - QAR
+  - QCB
+- id: RE
+  names:
+  - Reunion
+  - Réunion
+  exact: []
+- id: RO
+  names:
+  - Romania
+  - Romanian
+  - National Bank of Romania
+  - Banca Nationala a Romaniei
+  - Romanian leu
+  exact:
+  - RON
+  - NBR
+  - BNR
+- id: RS
+  names:
+  - Serbia
+  - Serbian
+  - National Bank of Serbia
+  - Narodna banka Srbije
+  - Serbian dinar
+  exact:
+  - RSD
+  - NBS
+- id: RU
+  names:
+  - Russia
+  - Russian
+  - Russian Federation
+  - Bank of Russia
+  - Central Bank of Russia
+  - Russian ruble
+  - Russian rouble
+  exact:
+  - RUB
+  - CBR
+- id: RW
+  names:
+  - Rwanda
+  - Rwandan
+  - National Bank of Rwanda
+  - Rwandan franc
+  exact:
+  - RWF
+- id: SA
+  names:
+  - Saudi Arabia
+  - Saudi
+  - Saudis
+  - Saudi Arabian Monetary Authority
+  - Saudi Central Bank
+  - Saudi riyal
+  exact:
+  - KSA
+  - SAMA
+- id: SB
+  names:
+  - Solomon Islands
+  - Solomon Islander
+  exact: []
+- id: SC
+  names:
+  - Seychelles
+  - Seychellois
+  - Central Bank of Seychelles
+  - Seychellois rupee
+  exact:
+  - SCR
+- id: SD
+  names:
+  - Sudan
+  - Sudanese
+  - Central Bank of Sudan
+  - Sudanese pound
+  exact: []
+- id: SE
+  names:
+  - Sweden
+  - Swedish
+  - Sveriges Riksbank
+  - Riksbank
+  - Swedish krona
+  exact:
+  - SEK
+- id: SG
+  names:
+  - Singapore
+  - Singaporean
+  - Monetary Authority of Singapore
+  - Singapore dollar
+  exact:
+  - SGD
+  - MAS
+- id: SH
+  names:
+  - Saint Helena
+  - St Helena
+  - Tristan da Cunha
+  exact: []
+- id: SI
+  names:
+  - Slovenia
+  - Slovenian
+  - Slovene
+  - Banka Slovenije
+  - Bank of Slovenia
+  exact: []
+- id: SJ
+  names:
+  - Svalbard
+  - Jan Mayen
+  exact: []
+- id: SK
+  names:
+  - Slovakia
+  - Slovak
+  - Narodna banka Slovenska
+  - Národná banka Slovenska
+  - National Bank of Slovakia
+  exact: []
+- id: SL
+  names:
+  - Sierra Leone
+  - Sierra Leonean
+  - Bank of Sierra Leone
+  - Sierra Leonean leone
+  exact:
+  - SLE
+- id: SM
+  names:
+  - San Marino
+  - Sammarinese
+  exact: []
+- id: SN
+  names:
+  - Senegal
+  - Senegalese
+  exact: []
+- id: SO
+  names:
+  - Somalia
+  - Somali
+  - Central Bank of Somalia
+  - Somali shilling
+  exact: []
+- id: SR
+  names:
+  - Suriname
+  - Surinamese
+  - Central Bank of Suriname
+  - Surinamese dollar
+  exact:
+  - SRD
+- id: SS
+  names:
+  - South Sudan
+  - South Sudanese
+  - Bank of South Sudan
+  - South Sudanese pound
+  exact:
+  - SSP
+- id: ST
+  names:
+  - Sao Tome and Principe
+  - São Tomé and Príncipe
+  - Sao Tome
+  - Sao Tomean
+  exact: []
+- id: SV
+  names:
+  - El Salvador
+  - Salvadoran
+  - Salvadorean
+  - Banco Central de Reserva de El Salvador
+  exact: []
+- id: SX
+  names:
+  - Sint Maarten
+  - St Maarten
+  exact: []
+- id: SY
+  names:
+  - Syria
+  - Syrian
+  - Central Bank of Syria
+  - Syrian pound
+  exact:
+  - SYP
+- id: SZ
+  names:
+  - Eswatini
+  - Swaziland
+  - Swazi
+  - Central Bank of Eswatini
+  - Swazi lilangeni
+  exact:
+  - SZL
+- id: TC
+  names:
+  - Turks and Caicos
+  - Turks and Caicos Islands
+  exact: []
+- id: TD
+  names:
+  - Chadian
+  - Republic of Chad
+  exact:
+  - Chad
+- id: TF
+  names:
+  - French Southern Territories
+  - French Southern and Antarctic Lands
+  - Kerguelen
+  exact: []
+- id: TG
+  names:
+  - Togo
+  - Togolese
+  exact: []
+- id: TH
+  names:
+  - Thailand
+  - Thai
+  - Bank of Thailand
+  - Thai baht
+  exact:
+  - THB
+  - BoT
+- id: TJ
+  names:
+  - Tajikistan
+  - Tajik
+  - Tajikistani
+  - National Bank of Tajikistan
+  - Tajikistani somoni
+  exact:
+  - TJS
+- id: TK
+  names:
+  - Tokelau
+  - Tokelauan
+  exact: []
+- id: TL
+  names:
+  - Timor-Leste
+  - East Timor
+  - Timorese
+  - Timor Leste
+  - Banco Central de Timor-Leste
+  exact: []
+- id: TM
+  names:
+  - Turkmenistan
+  - Turkmen
+  - Central Bank of Turkmenistan
+  - Turkmen manat
+  exact:
+  - TMT
+- id: TN
+  names:
+  - Tunisia
+  - Tunisian
+  - Central Bank of Tunisia
+  - Banque Centrale de Tunisie
+  - Tunisian dinar
+  exact:
+  - TND
+  - BCT
+- id: TO
+  names:
+  - Tonga
+  - Tongan
+  - National Reserve Bank of Tonga
+  - Tongan paanga
+  exact: []
+- id: TR
+  names:
+  - Türkiye
+  - Turkiye
+  - Turkish
+  - Central Bank of the Republic of Turkey
+  - Central Bank of the Republic of Türkiye
+  - Turkish lira
+  exact:
+  - Turkey
+  - TRY
+  - CBRT
+  - TCMB
+- id: TT
+  names:
+  - Trinidad and Tobago
+  - Trinidad
+  - Tobago
+  - Trinidadian
+  - Central Bank of Trinidad and Tobago
+  - Trinidad and Tobago dollar
+  exact:
+  - TTD
+- id: TV
+  names:
+  - Tuvalu
+  - Tuvaluan
+  exact: []
+- id: TW
+  names:
+  - Taiwan
+  - Taiwanese
+  - Central Bank of the Republic of China
+  - Taiwan dollar
+  - New Taiwan dollar
+  exact:
+  - TWD
+  - CBC
+- id: TZ
+  names:
+  - Tanzania
+  - Tanzanian
+  - Bank of Tanzania
+  - Tanzanian shilling
+  exact:
+  - TZS
+- id: UA
+  names:
+  - Ukraine
+  - Ukrainian
+  - National Bank of Ukraine
+  - Ukrainian hryvnia
+  exact:
+  - UAH
+  - NBU
+- id: UG
+  names:
+  - Uganda
+  - Ugandan
+  - Bank of Uganda
+  - Ugandan shilling
+  exact:
+  - UGX
+  - BoU
+- id: UM
+  names:
+  - United States Minor Outlying Islands
+  - US Minor Outlying Islands
+  exact: []
+- id: UY
+  names:
+  - Uruguay
+  - Uruguayan
+  - Banco Central del Uruguay
+  - Uruguayan peso
+  exact:
+  - UYU
+  - BCU
+- id: UZ
+  names:
+  - Uzbekistan
+  - Uzbek
+  - Uzbekistani
+  - Central Bank of Uzbekistan
+  - Uzbekistani som
+  exact:
+  - UZS
+- id: VA
+  names:
+  - Vatican
+  - Vatican City
+  - Holy See
+  exact: []
+- id: VC
+  names:
+  - Saint Vincent and the Grenadines
+  - St Vincent and the Grenadines
+  - Saint Vincent
+  - Grenadines
+  exact: []
+- id: VE
+  names:
+  - Venezuela
+  - Venezuelan
+  - Banco Central de Venezuela
+  - Venezuelan bolivar
+  exact:
+  - VES
+  - BCV
+- id: VG
+  names:
+  - British Virgin Islands
+  - BVI
+  exact: []
+- id: VI
+  names:
+  - US Virgin Islands
+  - U.S. Virgin Islands
+  - United States Virgin Islands
+  exact: []
+- id: VN
+  names:
+  - Vietnam
+  - Viet Nam
+  - Vietnamese
+  - State Bank of Vietnam
+  - Vietnamese dong
+  exact:
+  - VND
+  - SBV
+- id: VU
+  names:
+  - Vanuatu
+  - Ni-Vanuatu
+  - Reserve Bank of Vanuatu
+  - Vanuatu vatu
+  exact:
+  - VUV
+- id: WF
+  names:
+  - Wallis and Futuna
+  - Futuna
+  exact:
+  - Wallis
+- id: WS
+  names:
+  - Samoa
+  - Samoan
+  - Central Bank of Samoa
+  - Samoan tala
+  exact:
+  - WST
+- id: XK
+  names:
+  - Kosovo
+  - Kosovar
+  - Kosovan
+  - Central Bank of Kosovo
+  exact: []
+- id: YE
+  names:
+  - Yemen
+  - Yemeni
+  - Central Bank of Yemen
+  - Yemeni rial
+  exact:
+  - YER
+- id: YT
+  names:
+  - Mayotte
+  - Mahoran
+  exact: []
+- id: ZA
+  names:
+  - South Africa
+  - South African
+  - South African Reserve Bank
+  - South African rand
+  exact:
+  - ZAR
+  - SARB
+- id: ZM
+  names:
+  - Zambia
+  - Zambian
+  - Bank of Zambia
+  - Zambian kwacha
+  exact:
+  - ZMW
+  - BoZ
+- id: ZW
+  names:
+  - Zimbabwe
+  - Zimbabwean
+  - Reserve Bank of Zimbabwe
+  - Zimbabwe dollar
+  exact:
+  - ZWL
+  - RBZ
+regions:
+- id: LATAM
+  names:
+  - Latin America
+  - Latin American
+  - LatAm
+  exact:
+  - LATAM
+- id: CEE
+  names:
+  - Central and Eastern Europe
+  - Central Europe
+  - Eastern Europe
+  - Central European
+  - Eastern European
+  - Central and Eastern European
+  exact:
+  - CEE
+- id: NORDIC
+  names:
+  - Nordic
+  - Nordics
+  - Scandinavia
+  - Scandinavian
+  exact: []
+- id: GCC
+  names:
+  - Gulf Cooperation Council
+  - Gulf states
+  - Gulf
+  exact:
+  - GCC
+- id: ASEAN
+  names:
+  - Southeast Asia
+  - South-East Asia
+  - Southeast Asian
+  exact:
+  - ASEAN
+- id: ASIA_EX_JP
+  names:
+  - Asia ex-Japan
+  - Asia ex Japan
+  - emerging Asia
+  - Asian
+  exact: []
+- id: AFRICA
+  names:
+  - Africa
+  - African
+  - sub-Saharan Africa
+  - sub-Saharan
+  exact: []
+- id: MIDEAST
+  names:
+  - Middle East
+  - Middle Eastern
+  exact:
+  - MENA
+- id: FRONTIER
+  names:
+  - frontier markets
+  - frontier market
+  exact: []
+- id: EM
+  names:
+  - emerging markets
+  - emerging market
+  - emerging economies
+  - developing economies
+  exact:
+  - EM
+  - EMs
+- id: BALTICS
+  names:
+  - Baltics
+  - Baltic states
+  exact: []
+- id: BENELUX
+  names:
+  - Benelux
+  exact: []
+- id: WAEMU
+  names:
+  - West African Economic and Monetary Union
+  exact:
+  - WAEMU
+  - XOF
+  - BCEAO
+- id: CEMAC
+  names:
+  - Central African Economic and Monetary Community
+  exact:
+  - CEMAC
+  - XAF
+  - BEAC
+- id: ECCU
+  names:
+  - Eastern Caribbean Currency Union
+  - Eastern Caribbean dollar
+  - Eastern Caribbean Central Bank
+  exact:
+  - ECCU
+  - ECCB
+  - XCD

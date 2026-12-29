@@ -26,8 +26,12 @@ A concept illustration of one place where a bank can see what the market expects
 
 Consensus is the median of the latest value per forecaster for a variable and target period, shown only with at least four sources. Outliers are values further from the median than the larger of a per-variable floor and three scaled median absolute deviations. Forecasts more than 90 days older than the newest in their group are treated as stale and excluded by default. Central-bank projections are shown separately and do not enter the consensus. Details are on the Method page of the demo.
 
+## Toolkit
+
+[`toolkit/`](toolkit/README.md) holds code to download published bank research yourself, with a list of banks and their addresses, the taxonomy (variables, places, topics) and labelled examples. The classifier is left for you to build.
+
 ## Running it
 
-Open `docs/index.html` in a browser. There is no build step and the page makes no network requests.
+The demo: open `docs/index.html` in a browser. There is no build step and the page makes no network requests.
 
 If a publisher would like an excerpt removed, please open an issue.

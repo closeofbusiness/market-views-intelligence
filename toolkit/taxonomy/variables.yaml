@@ -1,0 +1,1886 @@
+# Market variables a published view can be about.
+# Each definition says what the variable is NOT, because that is where extraction goes wrong.
+# outlier_floor: a forecast closer to the median than this is never called an outlier.
+# bounds and max_abs: a value outside them is a misread, not a forecast.
+version: 1
+value_types:
+- level
+- change
+- range
+- probability
+period_kinds:
+- meeting_n
+- quarter
+- year
+- rel_months
+- structural
+basis_values:
+- end_of_period
+- period_avg
+- point
+scenarios:
+- base
+- upside
+- downside
+directions:
+  level:
+  - up
+  - down
+  - flat
+  risk:
+  - up
+  - down
+  - flat
+  policy_action:
+  - hike
+  - hold
+  - cut
+theme_codes:
+  credit:
+  - private_credit
+  - commercial_real_estate
+  - refinancing_wall
+  - lbo_defaults
+  - em_credit
+  - bank_stress
+  - consumer_credit
+  market:
+  - recession
+  - inflation_resurgence
+  - tariffs_trade
+  - fiscal_dominance
+  - geopolitics
+  - liquidity_stress
+  - equity_valuation
+  - policy_error
+variables:
+  FED_NEXT_ACTION:
+    category: policy_action_next
+    definition: 'Fed: the change decided at the 1st or 2nd FOMC decision after as_of_date (meeting_n, n = 1 or 2
+      only)'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    - probability
+    period_kinds:
+    - meeting_n
+    bullish_means: n/a
+    default_basis: point
+    outlier_floor:
+      value: 25
+      kind: abs
+  ECB_NEXT_ACTION:
+    category: policy_action_next
+    definition: 'ECB: the change decided at the 1st or 2nd Governing Council monetary-policy decision after as_of_date
+      (meeting_n, n = 1 or 2 only)'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    - probability
+    period_kinds:
+    - meeting_n
+    bullish_means: n/a
+    default_basis: point
+    outlier_floor:
+      value: 25
+      kind: abs
+  BOE_NEXT_ACTION:
+    category: policy_action_next
+    definition: 'BoE: the change decided at the 1st or 2nd MPC decision after as_of_date (meeting_n, n = 1 or 2
+      only)'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    - probability
+    period_kinds:
+    - meeting_n
+    bullish_means: n/a
+    default_basis: point
+    outlier_floor:
+      value: 25
+      kind: abs
+  BOJ_NEXT_ACTION:
+    category: policy_action_next
+    definition: 'BoJ: the change decided at the 1st or 2nd Policy Board monetary-policy decision after as_of_date
+      (meeting_n, n = 1 or 2 only)'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    - probability
+    period_kinds:
+    - meeting_n
+    bullish_means: n/a
+    default_basis: point
+    outlier_floor:
+      value: 25
+      kind: abs
+  FED_CUM_CHANGE:
+    category: policy_action_cumulative
+    definition: 'Fed: signed bps from the policy rate in force on as_of_date to the policy rate at target_period
+      (basis end_of_period); never meeting_n'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 25
+      kind: abs
+  ECB_CUM_CHANGE:
+    category: policy_action_cumulative
+    definition: 'ECB: signed bps from the deposit facility rate in force on as_of_date to the rate at target_period
+      (basis end_of_period); never meeting_n'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 25
+      kind: abs
+  BOE_CUM_CHANGE:
+    category: policy_action_cumulative
+    definition: 'BoE: signed bps from Bank Rate in force on as_of_date to Bank Rate at target_period (basis end_of_period);
+      never meeting_n'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 25
+      kind: abs
+  BOJ_CUM_CHANGE:
+    category: policy_action_cumulative
+    definition: 'BoJ: signed bps from the policy rate in force on as_of_date to the policy rate at target_period
+      (basis end_of_period); never meeting_n'
+    canonical_unit: bps
+    direction_kind: policy_action
+    value_types:
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 25
+      kind: abs
+  FED_RATE_LEVEL:
+    bounds:
+    - -1
+    - 15
+    category: policy_level
+    max_abs: 25
+    definition: Fed funds target range, upper bound; a quoted 25 bp range becomes a level at its upper bound
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  ECB_RATE_LEVEL:
+    bounds:
+    - -2
+    - 15
+    category: policy_level
+    max_abs: 25
+    definition: ECB deposit facility rate only; a refinancing or main refinancing rate is not labelled, and 'ECB
+      policy rate' only where the document says it means the deposit rate
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  BOE_RATE_LEVEL:
+    bounds:
+    - -1
+    - 15
+    category: policy_level
+    max_abs: 25
+    definition: Bank of England Bank Rate
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  BOJ_RATE_LEVEL:
+    bounds:
+    - -1
+    - 10
+    category: policy_level
+    max_abs: 25
+    definition: Bank of Japan policy rate (uncollateralised overnight call rate target)
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  UST_10Y_YIELD:
+    bounds:
+    - -1
+    - 15
+    category: yield
+    max_abs: 25
+    definition: US Treasury 10-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  UST_30Y_YIELD:
+    bounds:
+    - -1
+    - 15
+    category: yield
+    max_abs: 25
+    definition: US Treasury 30-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  BUND_10Y_YIELD:
+    bounds:
+    - -2
+    - 12
+    category: yield
+    max_abs: 25
+    definition: German Bund 10-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  BUND_30Y_YIELD:
+    bounds:
+    - -2
+    - 13
+    category: yield
+    max_abs: 25
+    definition: German Bund 30-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  GILT_10Y_YIELD:
+    bounds:
+    - -1
+    - 15
+    category: yield
+    max_abs: 25
+    definition: UK Gilt 10-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  GILT_30Y_YIELD:
+    bounds:
+    - -1
+    - 16
+    category: yield
+    max_abs: 25
+    definition: UK Gilt 30-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  JGB_10Y_YIELD:
+    bounds:
+    - -1
+    - 10
+    category: yield
+    max_abs: 25
+    definition: Japanese Government Bond 10-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  JGB_30Y_YIELD:
+    bounds:
+    - -1
+    - 11
+    category: yield
+    max_abs: 25
+    definition: Japanese Government Bond 30-year yield
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  UST_CURVE_SLOPE:
+    category: curve
+    definition: US Treasury curve slope; the quote must state the pair. 2s10s and 10s30s are separate measures;
+      any other pair (e.g. 5s30s) is not stored
+    canonical_unit: bps
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    measures:
+    - 2s10s
+    - 10s30s
+    outlier_floor:
+      value: 25
+      kind: abs
+    bounds:
+    - -300
+    - 500
+  EURUSD:
+    category: fx
+    definition: EUR/USD, USD per EUR
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 0.7
+    - 1.7
+    quote_unit: USD per EUR
+  GBPUSD:
+    category: fx
+    definition: GBP/USD, USD per GBP
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 0.9
+    - 2.2
+    quote_unit: USD per GBP
+  USDJPY:
+    category: fx
+    definition: USD/JPY, JPY per USD
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 70
+    - 220
+    quote_unit: JPY per USD
+  EURGBP:
+    category: fx
+    definition: EUR/GBP, GBP per EUR
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 0.5
+    - 1.1
+    quote_unit: GBP per EUR
+  EURJPY:
+    category: fx
+    definition: EUR/JPY, JPY per EUR
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 80
+    - 230
+    quote_unit: JPY per EUR
+  DXY:
+    category: dollar_index
+    definition: ICE US Dollar Index (DXY); not the Fed broad dollar index
+    canonical_unit: index_pts
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 50
+    - 200
+  BRENT:
+    category: commodity
+    definition: Brent crude, USD per barrel
+    canonical_unit: usd_per_bbl
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 8
+      kind: pct
+    bounds:
+    - 5
+    - 300
+  WTI:
+    category: commodity
+    definition: WTI crude, USD per barrel
+    canonical_unit: usd_per_bbl
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 8
+      kind: pct
+    bounds:
+    - -50
+    - 300
+  GOLD:
+    category: commodity
+    definition: Gold, USD per troy ounce
+    canonical_unit: usd_per_oz
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 4
+      kind: pct
+    bounds:
+    - 100
+    - 20000
+  US_CPI_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: US CPI, year on year
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  US_PCE_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: US PCE price index, year on year
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  EA_HICP_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: Euro area HICP, year on year
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  UK_CPI_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: UK CPI, year on year
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  JP_CPI_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: Japan CPI, year on year; core is ex fresh food, and 'core-core' (ex fresh food and energy) is not
+      labelled
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  CREDIT_IG_OAS:
+    category: credit
+    definition: Investment-grade corporate option-adjusted spread; measure is the region the quote states
+    canonical_unit: bps
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    measures:
+    - us
+    - eur
+    outlier_floor:
+      value: 25
+      kind: abs
+    bounds:
+    - 20
+    - 1500
+  CREDIT_HY_OAS:
+    category: credit
+    definition: High-yield corporate option-adjusted spread; measure is the region the quote states
+    canonical_unit: bps
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    measures:
+    - us
+    - eur
+    outlier_floor:
+      value: 25
+      kind: abs
+    bounds:
+    - 100
+    - 3000
+  CREDIT_SOVEREIGN_SPREAD:
+    category: credit
+    definition: A sovereign spread; the quote names the sovereign. One series, not split by country, so do not aggregate
+      it
+    canonical_unit: bps
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 25
+      kind: abs
+    bounds:
+    - -1000
+    - 5000
+  CREDIT_RISK_THEME:
+    category: risk_theme
+    definition: A credit risk theme (see theme_codes.credit); up means the risk is rising
+    canonical_unit: prob_pct
+    direction_kind: risk
+    value_types:
+    - probability
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    theme_group: credit
+    outlier_floor:
+      value: 15
+      kind: abs
+  MARKET_RISK_THEME:
+    category: risk_theme
+    definition: A market risk theme (see theme_codes.market); up means the risk is rising
+    canonical_unit: prob_pct
+    direction_kind: risk
+    value_types:
+    - probability
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    theme_group: market
+    outlier_floor:
+      value: 15
+      kind: abs
+  EXTREME_BULL_VIEW:
+    category: extreme_bull
+    definition: An extreme-bull call (views only); a number for a subject outside this file is not stored
+    canonical_unit: n/a
+    direction_kind: level
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    - structural
+    bullish_means: n/a
+  US_GDP_YOY:
+    category: growth
+    definition: US real GDP growth, year on year. For a year it is the growth of the annual average over the year
+      before; for a quarter it is that quarter over the same quarter of the year before, and only where the text
+      says year on year. Never Q4 over Q4, nominal GDP, GDP per head, the deflator, potential growth, the output
+      gap, a growth contribution, a government target or a share of GDP
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  EA_GDP_YOY:
+    category: growth
+    definition: 'Euro area real GDP growth, year on year: a year is its annual average over the year before; a quarter
+      is over the same quarter a year before, only where the text says year on year. The euro area as a whole; never
+      one member country or the EU. Never Q4 over Q4, nominal GDP, GDP per head, the deflator, potential growth,
+      the output gap, a growth contribution, a target or a share of GDP'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  UK_GDP_YOY:
+    category: growth
+    definition: 'UK real GDP growth, year on year: the growth of the annual average over the year before, for calendar
+      years only. Never a single quarter, Q4 over Q4, nominal GDP, GDP per head, the deflator, potential growth,
+      the output gap, a growth contribution, a government target or a share of GDP'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  JP_GDP_YOY:
+    category: growth
+    definition: 'Japan real GDP growth, year on year: the growth of the annual average over the year before, for
+      calendar years only; never a fiscal year or a single quarter. Never Q4 over Q4, nominal GDP, GDP per head,
+      the deflator, potential growth, the output gap, a growth contribution, a government target or a share of GDP'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  CN_GDP_YOY:
+    category: growth
+    definition: 'Mainland China real GDP growth, year on year: a year over the year before; a quarter over the same
+      quarter a year before, only where the text says year on year. Never Greater China, Hong Kong, Macau or Taiwan,
+      the year to date (H1, Q1 to Q3) or the government''s target. Never Q4 over Q4, nominal GDP, GDP per head,
+      the deflator, potential growth, the output gap, a contribution or a share of GDP'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  US_GDP_QOQ_SAAR:
+    category: growth
+    definition: US real GDP growth, quarter on quarter at an annualised rate (saar, annualised, ar), for one quarter;
+      only where the text says that it is annualised. Never nominal GDP, final sales or a contribution
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.5
+      kind: abs
+    bounds:
+    - -35
+    - 35
+  EA_GDP_QOQ:
+    category: growth
+    definition: Euro area real GDP growth, quarter on quarter, not annualised, for one quarter. Never an annualised
+      rate, nominal GDP or a contribution
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -12
+    - 12
+  US_UNRATE:
+    category: labour
+    definition: US unemployment rate (U-3), percent of the labour force; a year or quarter is its average unless
+      the text says end of period. Never U-6, youth unemployment, the natural rate (NAIRU), jobless claims, a number
+      of persons or a change. A claim that it rises or falls is a claim about its level; the size of the move is
+      never the level.
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - 2.5
+    - 25
+  EA_UNRATE:
+    category: labour
+    definition: Euro area unemployment rate (Eurostat, ILO definition), percent of the labour force; a year or quarter
+      is its average unless the text says end of period. Never one member country or the EU, youth unemployment,
+      a number of persons or a change. A claim that it rises or falls is a claim about its level; the size of the
+      move is never the level.
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - 2.5
+    - 25
+  UK_UNRATE:
+    category: labour
+    definition: UK unemployment rate (ONS Labour Force Survey), percent of the labour force; a year or quarter is
+      its average unless the text says end of period. Never the claimant count or inactivity, youth unemployment,
+      a number of persons or a change. A claim that it rises or falls is a claim about its level; the size of the
+      move is never the level.
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - 2.5
+    - 25
+  UST_2Y_YIELD:
+    bounds:
+    - -0.5
+    - 10
+    category: yield
+    max_abs: 25
+    definition: US Treasury 2-year nominal yield; never a swap, breakeven, real yield (TIPS), forward yield, futures
+      price or spread
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  BUND_2Y_YIELD:
+    bounds:
+    - -2
+    - 9
+    category: yield
+    max_abs: 25
+    definition: German 2-year government yield (Schatz), nominal; never a swap, breakeven, real or forward yield,
+      futures price, spread or a euro area average
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  SPX:
+    category: equity_index
+    definition: S&P 500 price index, the level in index points (the S&P); never a return, total return, equal weight,
+      futures, earnings, a valuation multiple or US stocks in general. A claim that it rises or falls is a claim
+      about its level; the size of the move is never the level.
+    canonical_unit: index_pts
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 5
+      kind: pct
+    bounds:
+    - 2000
+    - 20000
+  NDX:
+    category: equity_index
+    definition: Nasdaq 100 price index level; the Nasdaq alone is not it, because that is also the Composite; never
+      QQQ, a return, futures or earnings. A claim that it rises or falls is a claim about its level; the size of
+      the move is never the level.
+    canonical_unit: index_pts
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 5
+      kind: pct
+    bounds:
+    - 8000
+    - 80000
+  SX5E:
+    category: equity_index
+    definition: Euro Stoxx 50 price index level; never the Stoxx 600, the Stoxx Europe 50, a total return, futures
+      or earnings. A claim that it rises or falls is a claim about its level; the size of the move is never the
+      level.
+    canonical_unit: index_pts
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 5
+      kind: pct
+    bounds:
+    - 2000
+    - 15000
+  NKY:
+    category: equity_index
+    definition: Nikkei 225 index level; never the Topix, the JPX-Nikkei 400, a return, futures or earnings. A claim
+      that it rises or falls is a claim about its level; the size of the move is never the level.
+    canonical_unit: index_pts
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 5
+      kind: pct
+    bounds:
+    - 15000
+    - 150000
+  VIX:
+    category: volatility
+    definition: Cboe VIX index level (S&P 500, spot); never VIX futures, another volatility index, a percentile
+      or a probability. A claim that it rises or falls is a claim about its level; the size of the move is never
+      the level.
+    canonical_unit: index_pts
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 15
+      kind: pct
+    bounds:
+    - 7
+    - 100
+  SILVER:
+    category: commodity
+    definition: Silver, USD per troy ounce; never the gold/silver ratio, a fund (SLV) or another currency
+    canonical_unit: usd_per_oz
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 8
+      kind: pct
+    bounds:
+    - 10
+    - 250
+  USDCNY:
+    category: fx
+    definition: Onshore yuan, CNY per USD; yuan and renminbi alone mean it. Never CNH or offshore, the central bank's
+      daily fixing, or the yuan against another currency
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 5
+    - 10
+    quote_unit: CNY per USD
+  USDCAD:
+    category: fx
+    definition: USD/CAD, CAD per USD
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 1.1
+    - 1.9
+    quote_unit: CAD per USD
+  USDCHF:
+    category: fx
+    definition: USD/CHF, CHF per USD; never EUR/CHF
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 0.5
+    - 1.15
+    quote_unit: CHF per USD
+  AUDUSD:
+    category: fx
+    definition: AUD/USD, USD per AUD (the Aussie)
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 0.4
+    - 1.1
+    quote_unit: USD per AUD
+  US_PAYROLLS_CHG:
+    category: labour
+    definition: US total nonfarm payrolls (BLS establishment survey), the average monthly change over a quarter
+      or a year, in thousands; only where the text says per month or monthly average. Never a single month, a total
+      over the quarter or the year, private payrolls, ADP, the household survey or jobless claims
+    canonical_unit: thousands
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: up
+    default_basis: period_avg
+    outlier_floor:
+      value: 50
+      kind: abs
+    bounds:
+    - -6000
+    - 3000
+  COPPER:
+    category: commodity
+    definition: 'Copper, USD per tonne (LME). A price per pound is refused: it is New York, another price, and is
+      never converted'
+    canonical_unit: usd_per_t
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 8
+      kind: pct
+    bounds:
+    - 1000
+    - 40000
+  NATGAS_TTF:
+    category: commodity
+    definition: Dutch TTF gas, EUR per MWh; never another hub
+    canonical_unit: eur_per_mwh
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 15
+      kind: pct
+    bounds:
+    - 2
+    - 500
+  NATGAS_HENRY_HUB:
+    category: commodity
+    definition: US natural gas, Henry Hub or Nymex, USD per mmBtu; never JKM or TTF in dollars
+    canonical_unit: usd_per_mmbtu
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 15
+      kind: pct
+    bounds:
+    - 0.5
+    - 40
+  NO_GDP_MAINLAND_YOY:
+    category: growth
+    definition: 'Mainland Norway real GDP growth (GDP without petroleum activities and ocean transport), year on
+      year: a year is its annual average over the year before; a quarter is over the same quarter a year before,
+      only where the text says year on year. Never total Norway GDP with oil and gas, Q4 over Q4, nominal GDP, GDP
+      per head, potential growth, the output gap, a contribution or a target'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  SE_GDP_YOY:
+    category: growth
+    definition: 'Sweden real GDP growth, year on year: a year is its annual average over the year before; a quarter
+      is over the same quarter a year before, only where the text says year on year. A calendar-adjusted (working-day
+      adjusted, wda) figure is this growth. Never Q4 over Q4, nominal GDP, GDP per head, potential growth, the output
+      gap, a contribution or a target'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  NO_CPI_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: Norway CPI, year on year; core is CPI-ATE (adjusted for tax changes and excluding energy products).
+      Never CPIXE, CPI-AT or an index level
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  SE_CPIF_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: Sweden CPIF (CPI with a fixed interest rate), year on year; core is CPIF-XE (CPIF excluding energy).
+      Never CPI, which has mortgage interest costs in it, HICP or an index level
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  NO_UNRATE:
+    category: labour
+    definition: Norway unemployment rate from the Labour Force Survey (AKU, LFS), percent of the labour force; a
+      year or quarter is its average unless the text says end of period. Never registered unemployment (NAV), youth
+      unemployment, a number of persons or a change. A claim that it rises or falls is a claim about its level;
+      the size of the move is never the level.
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - 1
+    - 20
+  NORGES_BANK_RATE_LEVEL:
+    bounds:
+    - -1
+    - 15
+    category: policy_level
+    max_abs: 25
+    definition: Norges Bank policy rate (the sight deposit rate)
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  RIKSBANK_RATE_LEVEL:
+    bounds:
+    - -1
+    - 15
+    category: policy_level
+    max_abs: 25
+    definition: Riksbank policy rate
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  RBNZ_RATE_LEVEL:
+    bounds:
+    - -1
+    - 15
+    category: policy_level
+    max_abs: 25
+    definition: Reserve Bank of New Zealand Official Cash Rate (OCR)
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  NZ_GDP_YOY:
+    category: growth
+    definition: 'New Zealand real GDP growth, year on year: a year is its annual average over the year before; a
+      quarter is over the same quarter a year before, only where the text says year on year. Never Q4 over Q4 for
+      a year, a fiscal year ending June, nominal GDP, GDP per head, potential growth, the output gap, a growth contribution,
+      a government target or a share of GDP'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - -15
+    - 15
+  EURNOK:
+    category: fx
+    definition: EUR/NOK, NOK per EUR
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 6
+    - 18
+    quote_unit: NOK per EUR
+  EURSEK:
+    category: fx
+    definition: EUR/SEK, SEK per EUR
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 6
+    - 18
+    quote_unit: SEK per EUR
+  NZDUSD:
+    category: fx
+    definition: NZD/USD, USD per NZD (the kiwi)
+    canonical_unit: fx_rate
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: up
+    default_basis: end_of_period
+    outlier_floor:
+      value: 2
+      kind: pct
+    bounds:
+    - 0.35
+    - 1.0
+    quote_unit: USD per NZD
+  NZ_CPI_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: 'New Zealand CPI (Stats NZ), year on year: a quarter over the same quarter a year before; a year
+      only where the text says annual average. The December quarter is Q4. Never the RBNZ''s sectoral factor model
+      or an index level'
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  NZ_UNRATE:
+    category: labour
+    definition: New Zealand unemployment rate (Household Labour Force Survey), percent of the labour force; a quarter's
+      value is its own quarter (the December quarter is Q4); a year is its average unless the text says end of period.
+      Never a number of persons or a change. A claim that it rises or falls is a claim about its level; the size
+      of the move is never the level.
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - 1
+    - 20
+  NZ_10Y_YIELD:
+    bounds:
+    - -1
+    - 15
+    category: yield
+    max_abs: 25
+    definition: New Zealand government 10-year bond yield, nominal; never a swap, breakeven, real or forward yield,
+      futures price or spread
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: down
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  RBA_RATE_LEVEL:
+    bounds:
+    - -1
+    - 15
+    category: policy_level
+    max_abs: 25
+    definition: Reserve Bank of Australia cash rate target, percent. Never a rate priced by the market (futures,
+      OIS), a mortgage or deposit rate, or the size of a move
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: end_of_period
+    outlier_floor:
+      value: 0.25
+      kind: abs
+  AU_CPI_YOY:
+    bounds:
+    - -5
+    - 20
+    category: inflation
+    max_abs: 25
+    definition: Australian CPI (ABS), all groups, year on year; core is the trimmed mean. A quarter is over the
+      same quarter a year before; a year only where the text says annual average. Never one month's rate as a quarter's
+      or a year's value, a quarter-on-quarter rate, the weighted median, or an index level
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - change
+    - range
+    period_kinds:
+    - quarter
+    - year
+    - rel_months
+    bullish_means: n/a
+    default_basis: period_avg
+    measures:
+    - headline
+    - core
+    default_measure: headline
+    outlier_floor:
+      value: 0.3
+      kind: abs
+  AU_UNRATE:
+    category: labour
+    definition: Australian unemployment rate (ABS Labour Force survey), seasonally adjusted, percent of the labour
+      force; a quarter is its average unless the text says end of period; a year only where the text says average
+      or end of period. Never underemployment, a number of persons or a change. A claim that it rises or falls is
+      a claim about its level; the size of the move is never the level.
+    canonical_unit: percent
+    direction_kind: level
+    value_types:
+    - level
+    - range
+    period_kinds:
+    - quarter
+    - year
+    bullish_means: n/a
+    default_basis: period_avg
+    outlier_floor:
+      value: 0.3
+      kind: abs
+    bounds:
+    - 1
+    - 20

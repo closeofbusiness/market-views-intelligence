@@ -1,0 +1,4 @@
+requests>=2.31
+PyYAML>=6.0
+# optional, for banks whose pages need JavaScript (--browser):
+# playwright>=1.45

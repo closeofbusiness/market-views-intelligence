@@ -1,0 +1,248 @@
+# Further indicators worth adding, with unit and release frequency (D, W, M, Q, A).
+# fred_series_to_check is a pointer, not a mapping: check unit, scale and transformation at the provider first.
+# Many private indices (PMIs, equity and volatility indices) need a licence before you store them.
+# CONTRACT and GICS_SECTOR in a name stand for one entry per futures contract or sector.
+version: 1
+indicators:
+  UK_GDP_MOM:
+    group: growth
+    unit: percent
+    frequency: M
+  JP_GDP_QOQ:
+    group: growth
+    unit: percent
+    frequency: Q
+  US_CONF_BOARD_LEI:
+    group: growth
+    unit: index_pts
+    frequency: M
+  NY_FED_RECESSION_PROB:
+    group: growth
+    unit: prob_pct
+    frequency: M
+  US_ISM_MFG:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  US_ISM_SERVICES:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  US_NY_EMPIRE:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  US_PHILLY_FED:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  US_RICHMOND_FED:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  US_KC_FED:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  US_DALLAS_FED:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  EA_PMI_COMPOSITE:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  DE_IFO:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  CN_CAIXIN_PMI:
+    group: manufacturing
+    unit: index_pts
+    frequency: M
+  JP_TANKAN:
+    group: manufacturing
+    unit: index_pts
+    frequency: Q
+  US_JOLTS_OPENINGS:
+    group: labour
+    unit: thousands
+    frequency: M
+    fred_series_to_check: JTSJOL
+  US_INITIAL_CLAIMS:
+    group: labour
+    unit: count
+    frequency: W
+    fred_series_to_check: ICSA
+  US_PPI_YOY:
+    group: inflation
+    unit: percent
+    frequency: M
+    fred_series_to_check: PPIFIS
+  US_M2_YOY:
+    group: money and credit
+    unit: percent
+    frequency: M
+    fred_series_to_check: M2SL
+  FED_BALANCE_SHEET:
+    group: money and credit
+    unit: usd_mn
+    frequency: W
+    fred_series_to_check: WALCL
+  EA_CB_BALANCE_SHEET:
+    group: money and credit
+    unit: eur_bn
+    frequency: W
+  US_BANK_DEPOSITS_YOY:
+    group: money and credit
+    unit: percent
+    frequency: W
+    fred_series_to_check: DPSACBW027SBOG
+  SLOOS_CI_TIGHTENING:
+    group: money and credit
+    unit: percent
+    frequency: Q
+    fred_series_to_check: DRTSCILM
+  US_SMALL_BIZ_CREDIT_AVAIL:
+    group: money and credit
+    unit: index_pts
+    frequency: M
+  US_CREDIT_MANAGERS_INDEX:
+    group: money and credit
+    unit: index_pts
+    frequency: M
+  CN_CREDIT_IMPULSE:
+    group: money and credit
+    unit: pct_gdp
+    frequency: M
+  US_DEFICIT_PCT_GDP:
+    group: fiscal
+    unit: pct_gdp
+    frequency: A
+    fred_series_to_check: FYFSGDA188S
+  US_DEBT_PCT_GDP:
+    group: fiscal
+    unit: pct_gdp
+    frequency: Q
+    fred_series_to_check: GFDEGDQ188S
+  US_INTEREST_PCT_REVENUE:
+    group: fiscal
+    unit: percent
+    frequency: M
+  US_TAX_RECEIPTS_YOY:
+    group: fiscal
+    unit: percent
+    frequency: M
+  KR_EXPORTS_YOY:
+    group: external and trade
+    unit: percent
+    frequency: M
+  TW_EXPORTS_YOY:
+    group: external and trade
+    unit: percent
+    frequency: M
+  US_TRADE_BALANCE:
+    group: external and trade
+    unit: usd_mn
+    frequency: M
+    fred_series_to_check: BOPGSTB
+  CN_EXPORTS_YOY:
+    group: external and trade
+    unit: percent
+    frequency: M
+  US_HOUSING_STARTS:
+    group: housing
+    unit: thousands
+    frequency: M
+    fred_series_to_check: HOUST
+  US_CASE_SHILLER_YOY:
+    group: housing
+    unit: percent
+    frequency: M
+    fred_series_to_check: CSUSHPINSA
+  US_MORTGAGE_30Y:
+    group: housing
+    unit: percent
+    frequency: W
+    fred_series_to_check: MORTGAGE30US
+  US_RETAIL_SALES_MOM:
+    group: consumer
+    unit: percent
+    frequency: M
+  US_CONSUMER_SENTIMENT:
+    group: consumer
+    unit: index_pts
+    frequency: M
+    fred_series_to_check: UMCSENT
+  US_REVOLVING_CREDIT_YOY:
+    group: consumer
+    unit: percent
+    frequency: M
+    fred_series_to_check: REVOLSL
+  US_CARD_DELINQUENCY:
+    group: consumer
+    unit: percent
+    frequency: Q
+    fred_series_to_check: DRCCLACBS
+  FREIGHT_BALTIC_DRY:
+    group: high-frequency and alternative
+    unit: index_pts
+    frequency: D
+  CONTAINER_FREIGHT_INDEX:
+    group: high-frequency and alternative
+    unit: usd_per_teu
+    frequency: W
+  CFTC_NET_POSITIONING_CONTRACT:
+    group: high-frequency and alternative
+    unit: contracts
+    frequency: W
+  US_PRODUCTIVITY_YOY:
+    group: growth
+    unit: percent
+    frequency: Q
+    fred_series_to_check: OPHNFB
+  SHCOMP:
+    group: equity index
+    unit: index_pts
+    frequency: D
+  SECTOR_GICS_SECTOR:
+    group: equity index
+    unit: index_pts
+    frequency: D
+  SPX_EPS_FWD:
+    group: equity fundamentals
+    unit: usd
+    frequency: M
+  MOVE:
+    group: volatility
+    unit: index_pts
+    frequency: D
+  ALUMINIUM:
+    group: commodity
+    unit: usd_per_t
+    frequency: D
+  US_BREAKEVEN_10Y:
+    group: inflation market
+    unit: percent
+    frequency: D
+    fred_series_to_check: T10YIE
+  BTP_BUND_SPREAD:
+    group: spread
+    unit: bps
+    frequency: D
+  OAT_BUND_SPREAD:
+    group: spread
+    unit: bps
+    frequency: D
+  USDCNH:
+    group: fx
+    unit: fx_rate
+    frequency: D
+  EM_FX_INDEX:
+    group: fx
+    unit: index_pts
+    frequency: D
+  BTCUSD:
+    group: digital asset
+    unit: fx_rate
+    frequency: D
