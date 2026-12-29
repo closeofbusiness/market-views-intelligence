@@ -35,3 +35,7 @@ Consensus is the median of the latest value per forecaster for a variable and ta
 The demo: open `docs/index.html` in a browser. There is no build step and the page makes no network requests.
 
 If a publisher would like an excerpt removed, please open an issue.
+
+## Licence
+
+The code, the taxonomy and the labels are under the [MIT licence](LICENSE): use, change and share them, also commercially. It does not cover the short quotations and document titles from banks, other institutions and podcasts, in the demo and in `toolkit/training/`. Those belong to their publishers.
