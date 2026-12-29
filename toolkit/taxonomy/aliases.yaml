@@ -1,0 +1,208 @@
+# Row labels as research tables print them, and the one variable each names.
+# Exact names only. Add yours; never map a label you are not sure about.
+aliases:
+  fed funds:
+    variable_id: FED_RATE_LEVEL
+  fed funds rate:
+    variable_id: FED_RATE_LEVEL
+  fed funds upper:
+    variable_id: FED_RATE_LEVEL
+  fed funds target:
+    variable_id: FED_RATE_LEVEL
+  ecb deposit rate:
+    variable_id: ECB_RATE_LEVEL
+  ecb depo:
+    variable_id: ECB_RATE_LEVEL
+  ecb depo rate:
+    variable_id: ECB_RATE_LEVEL
+  ecb deposit facility rate:
+    variable_id: ECB_RATE_LEVEL
+  deposit facility rate:
+    variable_id: ECB_RATE_LEVEL
+  boe bank rate:
+    variable_id: BOE_RATE_LEVEL
+  bank rate:
+    variable_id: BOE_RATE_LEVEL
+  boe base rate:
+    variable_id: BOE_RATE_LEVEL
+  boj policy rate:
+    variable_id: BOJ_RATE_LEVEL
+  boj:
+    variable_id: BOJ_RATE_LEVEL
+  ust 10y:
+    variable_id: UST_10Y_YIELD
+  us 10y:
+    variable_id: UST_10Y_YIELD
+  10y ust:
+    variable_id: UST_10Y_YIELD
+  10y treasury:
+    variable_id: UST_10Y_YIELD
+  us 10 year:
+    variable_id: UST_10Y_YIELD
+  10 year treasury:
+    variable_id: UST_10Y_YIELD
+  ust 30y:
+    variable_id: UST_30Y_YIELD
+  us 30y:
+    variable_id: UST_30Y_YIELD
+  30y ust:
+    variable_id: UST_30Y_YIELD
+  30y treasury:
+    variable_id: UST_30Y_YIELD
+  bund 10y:
+    variable_id: BUND_10Y_YIELD
+  10y bund:
+    variable_id: BUND_10Y_YIELD
+  germany 10y:
+    variable_id: BUND_10Y_YIELD
+  de 10y:
+    variable_id: BUND_10Y_YIELD
+  bund 30y:
+    variable_id: BUND_30Y_YIELD
+  30y bund:
+    variable_id: BUND_30Y_YIELD
+  gilt 10y:
+    variable_id: GILT_10Y_YIELD
+  10y gilt:
+    variable_id: GILT_10Y_YIELD
+  uk 10y:
+    variable_id: GILT_10Y_YIELD
+  gilt 30y:
+    variable_id: GILT_30Y_YIELD
+  30y gilt:
+    variable_id: GILT_30Y_YIELD
+  uk 30y:
+    variable_id: GILT_30Y_YIELD
+  jgb 10y:
+    variable_id: JGB_10Y_YIELD
+  10y jgb:
+    variable_id: JGB_10Y_YIELD
+  japan 10y:
+    variable_id: JGB_10Y_YIELD
+  jgb 30y:
+    variable_id: JGB_30Y_YIELD
+  30y jgb:
+    variable_id: JGB_30Y_YIELD
+  ust 2s10s:
+    variable_id: UST_CURVE_SLOPE
+    measure: 2s10s
+  2s10s:
+    variable_id: UST_CURVE_SLOPE
+    measure: 2s10s
+  us 2s10s:
+    variable_id: UST_CURVE_SLOPE
+    measure: 2s10s
+  ust 10s30s:
+    variable_id: UST_CURVE_SLOPE
+    measure: 10s30s
+  10s30s:
+    variable_id: UST_CURVE_SLOPE
+    measure: 10s30s
+  us 10s30s:
+    variable_id: UST_CURVE_SLOPE
+    measure: 10s30s
+  eur usd:
+    variable_id: EURUSD
+  eurusd:
+    variable_id: EURUSD
+  gbp usd:
+    variable_id: GBPUSD
+  gbpusd:
+    variable_id: GBPUSD
+  cable:
+    variable_id: GBPUSD
+  usd jpy:
+    variable_id: USDJPY
+  usdjpy:
+    variable_id: USDJPY
+  eur gbp:
+    variable_id: EURGBP
+  eurgbp:
+    variable_id: EURGBP
+  eur jpy:
+    variable_id: EURJPY
+  eurjpy:
+    variable_id: EURJPY
+  dxy:
+    variable_id: DXY
+  usd index dxy:
+    variable_id: DXY
+  brent:
+    variable_id: BRENT
+  brent crude:
+    variable_id: BRENT
+  wti:
+    variable_id: WTI
+  wti crude:
+    variable_id: WTI
+  gold:
+    variable_id: GOLD
+  us cpi:
+    variable_id: US_CPI_YOY
+    measure: headline
+  us headline cpi:
+    variable_id: US_CPI_YOY
+    measure: headline
+  us core cpi:
+    variable_id: US_CPI_YOY
+    measure: core
+  us cpi core:
+    variable_id: US_CPI_YOY
+    measure: core
+  us pce:
+    variable_id: US_PCE_YOY
+    measure: headline
+  us core pce:
+    variable_id: US_PCE_YOY
+    measure: core
+  core pce:
+    variable_id: US_PCE_YOY
+    measure: core
+  ea hicp:
+    variable_id: EA_HICP_YOY
+    measure: headline
+  euro area hicp:
+    variable_id: EA_HICP_YOY
+    measure: headline
+  ea core hicp:
+    variable_id: EA_HICP_YOY
+    measure: core
+  euro area core hicp:
+    variable_id: EA_HICP_YOY
+    measure: core
+  uk cpi:
+    variable_id: UK_CPI_YOY
+    measure: headline
+  uk core cpi:
+    variable_id: UK_CPI_YOY
+    measure: core
+  japan cpi:
+    variable_id: JP_CPI_YOY
+    measure: headline
+  japan core cpi:
+    variable_id: JP_CPI_YOY
+    measure: core
+  us ig oas:
+    variable_id: CREDIT_IG_OAS
+    measure: us
+  us ig:
+    variable_id: CREDIT_IG_OAS
+    measure: us
+  eur ig oas:
+    variable_id: CREDIT_IG_OAS
+    measure: eur
+  eur ig:
+    variable_id: CREDIT_IG_OAS
+    measure: eur
+  us hy oas:
+    variable_id: CREDIT_HY_OAS
+    measure: us
+  us hy:
+    variable_id: CREDIT_HY_OAS
+    measure: us
+  eur hy oas:
+    variable_id: CREDIT_HY_OAS
+    measure: eur
+  eur hy:
+    variable_id: CREDIT_HY_OAS
+    measure: eur

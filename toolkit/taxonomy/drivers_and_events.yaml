@@ -1,0 +1,192 @@
+# Drivers explain a view, events date it, variables measure it.
+# A driver is never scored directly: "the cycle is turning" only counts once it names an indicator or an event.
+# The regime rules are starting points. Windows and thresholds have to be measured before you rely on them.
+# settled_by: who says whether the event happened. Fix that before you record a prediction, not after.
+version: 1
+drivers:
+  DRV_BUSINESS_CYCLE:
+    definition: Where the economy is in its activity cycle.
+    indicators:
+    - US_ISM_MFG
+    - EA_PMI_COMPOSITE
+    - CN_CAIXIN_PMI
+    - US_INITIAL_CLAIMS
+    regime_rule: 'Manufacturing survey phase from the level against 50 and the direction of its 3-month change:
+      below 50 and falling, below 50 and rising, above 50 and rising, above 50 and falling. A "false recovery" state:
+      the survey rises above 50 while a second indicator (new orders, claims) does not confirm. Regional Fed surveys
+      act as the nowcast between national releases.'
+  DRV_CREDIT_CYCLE:
+    definition: How easy it is to borrow.
+    indicators:
+    - SLOOS_CI_TIGHTENING
+    - US_SMALL_BIZ_CREDIT_AVAIL
+    - US_CREDIT_MANAGERS_INDEX
+    - CREDIT_HY_OAS
+    regime_rule: Tightening when net lending standards are above zero and rising; easing when below zero and falling.
+  DRV_LIQUIDITY:
+    definition: Money and reserves available to the system.
+    indicators:
+    - FED_BALANCE_SHEET
+    - EA_CB_BALANCE_SHEET
+    - US_M2_YOY
+    - US_BANK_DEPOSITS_YOY
+    regime_rule: 'Each series against its own trend (rolling window to be fixed by measurement): above trend, near
+      trend, below trend.'
+  DRV_INFLATION_REGIME:
+    definition: Whether inflation is falling, sticky or rising.
+    indicators:
+    - US_CPI_YOY
+    - US_PCE_YOY
+    - EA_HICP_YOY
+    regime_rule: Headline and core year-on-year against the central bank's target and against their own 6-month
+      direction.
+  DRV_POLICY_STANCE:
+    definition: Whether policy is restrictive, neutral or easing.
+    indicators:
+    - FED_RATE_LEVEL
+    - ECB_RATE_LEVEL
+    - FED_CUM_CHANGE
+    - ECB_CUM_CHANGE
+    - BOE_CUM_CHANGE
+    - BOJ_CUM_CHANGE
+    - FED_NEXT_ACTION
+    - ECB_NEXT_ACTION
+    - BOE_NEXT_ACTION
+    - BOJ_NEXT_ACTION
+    - FED_BALANCE_SHEET
+    regime_rule: Policy rate against inflation and against the last cycle's turning points; balance-sheet direction.
+  DRV_FISCAL_DEBT:
+    definition: Size and cost of public debt.
+    indicators:
+    - US_DEBT_PCT_GDP
+    - US_DEFICIT_PCT_GDP
+    - US_INTEREST_PCT_REVENUE
+    - US_TAX_RECEIPTS_YOY
+    regime_rule: Debt/GDP and interest burden against their own history; deficit sign and size in a non-recession
+      year.
+  DRV_DOLLAR_REGIME:
+    definition: Strength of the US dollar over the medium term.
+    indicators:
+    - DXY
+    - EM_FX_INDEX
+    - USDCNH
+    - USDCHF
+    regime_rule: 'Trend of the broad index over 12 months: strengthening, flat, weakening.'
+  DRV_CHINA_CREDIT_IMPULSE:
+    definition: Change in new credit in China relative to GDP.
+    indicators:
+    - CN_CREDIT_IMPULSE
+    - CN_CAIXIN_PMI
+    regime_rule: 'Sign and direction of the impulse (a second derivative: change in the change).'
+  DRV_GLOBAL_TRADE_CYCLE:
+    definition: Global goods trade volume.
+    indicators:
+    - KR_EXPORTS_YOY
+    - TW_EXPORTS_YOY
+    - FREIGHT_BALTIC_DRY
+    - CONTAINER_FREIGHT_INDEX
+    regime_rule: Asian export growth sign and direction; freight and container indices against trend.
+  DRV_DEMOGRAPHICS:
+    definition: Population structure.
+    indicators: []
+    regime_rule: Dependency ratio and working-age share against a published projection; moves slowly, so no regime
+      switch inside one year.
+  DRV_PRODUCTIVITY_TECH:
+    definition: Output per worker and technology adoption.
+    indicators:
+    - US_PRODUCTIVITY_YOY
+    - SPX_EPS_FWD
+    regime_rule: Productivity growth against its 10-year average.
+  DRV_ENERGY_TRANSITION:
+    definition: Shift of the energy mix.
+    indicators: []
+    regime_rule: Share of each source in generation and in new sales, against its prior-year level.
+  DRV_CLIMATE_PHYSICAL:
+    definition: Physical climate effects on output and prices.
+    indicators: []
+    regime_rule: None. The driver exists so claims can be counted; no regime rule until a measuring indicator is
+      chosen.
+  DRV_GEOPOLITICS:
+    definition: Conflict and tension risk.
+    indicators:
+    - EVT_CONFLICT_START_END
+    - EVT_SANCTIONS
+    regime_rule: Dated by events, not by a number.
+  DRV_TRADE_POLICY:
+    definition: Tariff and trade-agreement regime.
+    indicators:
+    - EVT_TARIFF_ACTION
+    - EVT_TRADE_DEAL
+    regime_rule: Dated by events; effective tariff rate when a series is confirmed.
+  DRV_POSITIONING_SENTIMENT:
+    definition: How crowded or fearful the market is.
+    indicators:
+    - CFTC_NET_POSITIONING_CONTRACT
+    - VIX
+    - MOVE
+    regime_rule: Positioning percentile against its own history; extremes are the signal.
+  DRV_HOUSEHOLD_STRESS:
+    definition: Strain on household balance sheets.
+    indicators:
+    - US_REVOLVING_CREDIT_YOY
+    - US_CARD_DELINQUENCY
+    regime_rule: Delinquency and arrears against their own history.
+  DRV_CORPORATE_FINANCING:
+    definition: How firms raise and return cash.
+    indicators: []
+    regime_rule: Issuance and buybacks against trailing 12-month levels.
+events:
+  EVT_CB_DECISION:
+    scheduled: true
+    settled_by: The central bank's own decision statement
+  EVT_DATA_RELEASE:
+    scheduled: true
+    settled_by: The statistics office's release (value as first published)
+  EVT_ELECTION:
+    scheduled: true
+    settled_by: The national electoral authority's certified result
+  EVT_BUDGET:
+    scheduled: true
+    settled_by: The legislature's or treasury's published enacted budget
+  EVT_DEBT_LIMIT:
+    scheduled: true
+    settled_by: The treasury's or legislature's published action
+  EVT_AUCTION:
+    scheduled: true
+    settled_by: The debt office's published auction result
+  EVT_OPEC_DECISION:
+    scheduled: true
+    settled_by: OPEC's published meeting communique
+  EVT_INDEX_REBALANCE:
+    scheduled: true
+    settled_by: The index provider's published announcement
+  EVT_RECESSION_DATED:
+    scheduled: false
+    settled_by: NBER (US) or CEPR (euro area) dating committee
+  EVT_SOVEREIGN_DEFAULT:
+    scheduled: false
+    settled_by: A rating agency's default designation plus the debt office's notice
+  EVT_BANK_FAILURE:
+    scheduled: false
+    settled_by: The regulator's or resolution authority's public notice
+  EVT_RATING_ACTION:
+    scheduled: false
+    settled_by: The rating agency's own published action
+  EVT_CONFLICT_START_END:
+    scheduled: false
+    settled_by: Official government and international-body statements (more than one)
+  EVT_SANCTIONS:
+    scheduled: false
+    settled_by: The sanctioning authority's published order
+  EVT_TARIFF_ACTION:
+    scheduled: false
+    settled_by: The government's published order or federal notice
+  EVT_TRADE_DEAL:
+    scheduled: false
+    settled_by: The signing governments' published text
+  EVT_REGIME_CHANGE_POLICY:
+    scheduled: false
+    settled_by: The central bank's published decision, for example a peg or yield-curve-control change
+  EVT_DISASTER:
+    scheduled: false
+    settled_by: The national civil-protection authority or a recognised disaster database

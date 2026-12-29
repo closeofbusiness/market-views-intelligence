@@ -1,0 +1,448 @@
+# Banks that publish research on the open web, and where. A starting point: addresses change, check them.
+# Free to read does not mean free to copy, store or redistribute: check each bank's terms.
+# url: the start page. more: feeds, sitemaps, listing and forecast pages we know of.
+# routes: how to get the reports, tried in order; marketviews/research.py explains the methods.
+# rewrite: [pattern, replacement] turns a listed address into the one of the file.
+# item_url: builds the address of a report from the fields of a JSON record. render: the report page itself needs a browser.
+# enabled: false = no automatic way in; the note says why.
+banks:
+  abn_amro:
+    name: ABN AMRO
+    region: Europe/Nordics
+    url: https://www.abnamro.com/research
+    render: true
+    routes:
+    - method: browser
+      url: https://www.abnamro.com/research
+      link_pattern: /research/nl/(onze-research|our-research)/.
+    enabled: false
+    note: robots.txt does not allow it (tried in December 2026)
+  anz:
+    name: ANZ
+    region: Asia-Pacific/Australia
+    url: https://www.anz.co.nz/about-us/economic-markets-research/economic-outlook/
+    routes:
+    - method: html
+      url: https://www.anz.co.nz/about-us/economic-markets-research/economic-outlook/
+      link_pattern: /documents/economics-and-market-research/.+\.pdf$
+  bank_of_america:
+    name: Bank of America (BofA)
+    region: North America
+    url: https://business.bofa.com/en-us/content/market-strategies-insights.html
+    enabled: false
+    note: nothing to download without a login or a person
+  barclays:
+    name: Barclays
+    region: Europe/Nordics
+    url: https://www.ib.barclays/our-insights.html
+    routes:
+    - method: browser
+      url: https://www.ib.barclays/our-insights.html
+      link_pattern: /(our-insights/(?!themes|series)[^/]+|research/global-outlook)/[^/]+\.html$
+    - method: html
+      url: https://www.ib.barclays/our-insights.html
+      link_pattern: /(our-insights/(?!themes|series)[^/]+|research/global-outlook)/[^/]+\.html$
+  bbva_research:
+    name: BBVA Research
+    region: Europe/Nordics
+    url: https://www.bbvaresearch.com/en/
+    more:
+    - https://www.bbvaresearch.com/en/forecasts/
+    routes:
+    - method: direct
+      url: https://www.bbvaresearch.com/en/forecasts/
+  bmo_capital_markets:
+    name: BMO Capital Markets
+    region: North America
+    url: https://economics.bmo.com/
+    enabled: false
+    note: nothing to download without a login or a person
+  bnp_paribas:
+    name: BNP Paribas
+    region: Europe/Nordics
+    url: https://economic-research.bnpparibas.com/Home/en-US
+    more:
+    - https://economic-research.bnpparibas.com/en
+    - https://economic-research.bnpparibas.com/sitemap.xml
+    routes:
+    - method: html
+      url: https://economic-research.bnpparibas.com/en
+      link_pattern: /en/articles/
+    - method: sitemap
+      url: https://economic-research.bnpparibas.com/sitemap.xml
+      link_pattern: /en/articles/
+  caixabank_research:
+    name: CaixaBank Research
+    region: Europe/Nordics
+    url: https://www.caixabankresearch.com/en
+    more:
+    - https://www.caixabankresearch.com/en/rss.xml
+    routes:
+    - method: rss
+      url: https://www.caixabankresearch.com/en/rss.xml
+  cibc_capital_markets:
+    name: CIBC Capital Markets
+    region: North America
+    url: https://economics.cibccm.com/
+    more:
+    - https://economics.cibccm.com/api/home/forecast
+    - https://economics.cibccm.com/api/home/publications
+    routes:
+    - method: json
+      url: https://economics.cibccm.com/api/home/publications
+      item_url: https://economics.cibccm.com/cds?id={PublicationId}&flag=E
+  cicc:
+    name: CICC (China International Capital Corporation)
+    region: Asia-Pacific/Australia
+    url: https://en.cicc.com/what-we-do/research.html
+    more:
+    - https://cicc.com/insights/_payload.json
+    enabled: false
+    note: robots.txt does not allow it
+  citigroup:
+    name: Citigroup
+    region: North America
+    url: https://www.citi.com/citigps
+    enabled: false
+    note: nothing to download without a login or a person
+  commerzbank:
+    name: Commerzbank
+    region: Europe/Nordics
+    url: https://www.commerzbank.de/group/research/week-in-focus/
+    more:
+    - https://www.commerzbank.de/group/research/forecasts/
+    routes:
+    - method: html
+      url: https://www.commerzbank.de/group/research/forecasts/
+      link_pattern: /group/research/.+\.pdf$
+  commonwealth_bank:
+    name: Commonwealth Bank (CBA)
+    region: Asia-Pacific/Australia
+    url: https://www.commbank.com.au/guidance/newsroom/
+    more:
+    - https://www.commbank.com.au/newsroom/latest-economic-news-and-analysis.html
+    routes:
+    - method: html
+      url: https://www.commbank.com.au/newsroom/latest-economic-news-and-analysis.html
+      link_pattern: /articles/newsroom/20\d\d/\d\d/[^/?#]+\.html$
+  danske_bank:
+    name: Danske Bank
+    region: Europe/Nordics
+    url: https://research.danskebank.com/
+    more:
+    - https://research.danskebank.com/link/sitemap.xml
+    render: true
+    pdf_pattern: /link/.+/\$file/.+\.pdf$
+    routes:
+    - method: browser
+      url: https://research.danskebank.com/
+      link_pattern: /research/article/[^/]+/EN$
+  dbs_bank:
+    name: DBS Bank (DBS Group Research)
+    region: Asia-Pacific/Australia
+    url: https://www.dbs.com/insightsdirect/landingpage
+    render: true
+    routes:
+    - method: direct
+      url: https://www.dbs.com.sg/corporate/aics/macro-analytics/dbs-macro-insights-portal
+  deutsche_bank:
+    name: Deutsche Bank
+    region: Europe/Nordics
+    url: https://flow.db.com/
+    more:
+    - https://www.dbresearch.com/
+    routes:
+    - method: html
+      url: https://www.dbresearch.com/
+      link_pattern: /PROD\d+/.+\.pdf
+      rewrite:
+      - (/PROD\d+)/.*$
+      - \1.pdf
+    enabled: false
+    note: opens its PDFs only in its own viewer (tried in December 2026)
+  dnb_carnegie:
+    name: DNB Carnegie
+    region: Europe/Nordics
+    url: https://www.dnb.no/markets/analyser/economic-outlook
+    more:
+    - https://www.dnbcarnegie.no/analyse/economic-outlook
+    routes:
+    - method: browser
+      url: https://www.dnbcarnegie.no/analyse/economic-outlook
+      link_pattern: content\.dnb\.no/docs/\d+/(?!.*(?i:utsikter))[^/]+\.pdf$
+    enabled: false
+    note: lists its PDFs but does not hand them to a script (tried in December 2026)
+  erste_group:
+    name: Erste Group
+    region: Europe/Nordics
+    url: https://www.erstegroup.com/en/research
+    more:
+    - https://www.erstegroup.com/bin/erstegroup/gemgrapi/reports/en
+    render: true
+    routes:
+    - method: browser
+      url: https://www.erstegroup.com/en/research
+      link_pattern: /en/research/report/en/
+  goldman_sachs:
+    name: Goldman Sachs
+    region: North America
+    url: https://www.goldmansachs.com/insights/top-of-mind
+    more:
+    - https://www.goldmansachs.com/feeds/insights.json
+    enabled: false
+    note: refuses automated requests (HTTP 403)
+  hsbc:
+    name: HSBC
+    region: Europe/Nordics
+    url: https://www.gbm.hsbc.com/insights/global-research
+    routes:
+    - method: html
+      url: https://www.gbm.hsbc.com/insights/global-research
+      link_pattern: business\.hsbc\.com/en-gb/insights/.
+  imi_intesa_sanpaolo:
+    name: IMI Intesa Sanpaolo
+    region: Europe/Nordics
+    url: https://imi.intesasanpaolo.com/en/research-and-commentary/macro-research/research-department/
+    routes:
+    - method: html
+      url: https://imi.intesasanpaolo.com/en/insights/
+      link_pattern: /en/insights/[^/]+/[^/]+/$
+  ing:
+    name: ING
+    region: Europe/Nordics
+    url: https://think.ing.com/
+    more:
+    - https://think.ing.com/rss
+    - https://think.ing.com/forecasts/
+    routes:
+    - method: rss
+      url: https://think.ing.com/rss
+    - method: direct
+      url: https://think.ing.com/forecasts/
+  j_p_morgan:
+    name: J.P. Morgan
+    region: North America
+    url: https://www.jpmorgan.com/insights/research
+    more:
+    - https://www.jpmorgan.com/services/json/v1/dynamic-grid.service/parent=jpmorgan/global/US/en/insights/research&comp=root/content-parsys/dynamic_grid_copy_co&page=p1.json
+    - https://www.jpmorgan.com/insights/global-research/economy/labor-market
+    - https://www.jpmorgan.com/insights/global-research/outlook/market-outlook
+    - https://www.jpmorgan.com/insights/global-research/economy/fed-rate-cuts
+    routes:
+    - method: json
+      url: https://www.jpmorgan.com/services/json/v1/dynamic-grid.service/parent=jpmorgan/global/US/en/insights/research&comp=root/content-parsys/dynamic_grid_copy_co&page=p1.json
+      link_pattern: /insights/global-research/(?!.*\.(jpg|png|svg|webp)$)
+  jefferies_financial_group:
+    name: Jefferies Financial Group
+    region: North America
+    url: https://www.jefferies.com/insights/
+    enabled: false
+    note: nothing to download without a login or a person
+  kfw:
+    name: KfW
+    region: Europe/Nordics
+    url: https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-KfW-Konjunkturkompass/PDF-Dokumente-KfW-Konjunkturkompass-EN/KfW-Konjunkturkompass-August-2026_EN.pdf
+    routes:
+    - method: html
+      url: https://www.kfw.de/About-KfW/KfW-Research/KfW-Konjunkturkompass.html
+      link_pattern: /Research/.+\.pdf$
+  mizuho_group:
+    name: Mizuho Group (Americas)
+    region: North America
+    url: https://www.mizuhogroup.com/americas/insights
+    routes:
+    - method: html
+      url: https://www.mizuhogroup.com/americas/insights
+      link_pattern: /americas-insights/.
+  morgan_stanley:
+    name: Morgan Stanley
+    region: North America
+    url: https://www.morganstanley.com/ideas
+    more:
+    - https://www.morganstanley.com/insights.insights-automation.json?search=recirculationgrid_co
+    routes:
+    - method: json
+      url: https://www.morganstanley.com/insights.insights-automation.json?search=recirculationgrid_co
+      link_pattern: /insights/articles/
+    enabled: false
+    note: does not answer automated requests (tried in December 2026)
+  mufg:
+    name: MUFG
+    region: Asia-Pacific/Australia
+    url: https://www.mufgresearch.com/
+    routes:
+    - method: html
+      url: https://www.mufgresearch.com/
+      link_pattern: mufgresearch\.com/(fx|macro|rates|commodities|credit)/[^/]+/$
+  natwest_group:
+    name: NatWest Group
+    region: Europe/Nordics
+    url: https://www.natwest.com/corporates/insights/markets.html
+    routes:
+    - method: html
+      url: https://www.natwest.com/corporates/insights/markets.html
+      link_pattern: /business-insights/documents/.+\.pdf$|/corporates/insights/markets/[^/]+\.html$
+  nordea:
+    name: Nordea
+    region: Europe/Nordics
+    url: https://www.nordea.com/en/news/economic-outlook-global-resilience
+    routes:
+    - method: sitemap
+      url: https://www.nordea.com/en/sitemap.xml
+      link_pattern: /en/news/(global-)?economic-outlook
+  ocbc_bank:
+    name: OCBC Bank
+    region: Asia-Pacific/Australia
+    url: https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/
+    routes:
+    - method: html
+      url: https://www.ocbc.com/group/research/index.page
+      link_pattern: /ocbc/gbc/pdf/.+\.pdf$
+  op_financial_group:
+    name: OP Financial Group
+    region: Europe/Nordics
+    url: https://www.op.fi/en/corporate-customers/investment/equity-investment/online-equity-research-service
+    enabled: false
+    note: nothing to download without a login or a person
+  piper_sandler:
+    name: Piper Sandler
+    region: North America
+    url: https://www.pipersandler.com/research
+    enabled: false
+    note: nothing to download without a login or a person
+  rabobank:
+    name: Rabobank
+    region: Europe/Nordics
+    url: https://economics.rabobank.com/
+    enabled: false
+    note: refuses automated requests (HTTP 403)
+  raiffeisen_bank_int:
+    name: Raiffeisen Bank Int. (RBI)
+    region: Europe/Nordics
+    url: https://www.raiffeisenresearch.com
+    enabled: false
+    note: needs a free registration
+  rbc:
+    name: RBC (Royal Bank of Canada)
+    region: North America
+    url: https://thoughtleadership.rbc.com/
+    more:
+    - https://thoughtleadership.rbc.com/wp-json/wp/v2/posts
+    routes:
+    - method: json
+      url: https://www.rbc.com/en/economics/wp-json/wp/v2/posts?per_page=20&_fields=link,title,date
+      item_url: '{link}'
+    - method: json
+      url: https://thoughtleadership.rbc.com/wp-json/wp/v2/posts?per_page=20&_fields=link,title,date
+      item_url: '{link}'
+  scotiabank:
+    name: Scotiabank
+    region: North America
+    url: https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.global-week-ahead.november-13--2026.html
+    more:
+    - https://www.scotiabank.com/ca/en/about/economics/economics-publications.html
+    routes:
+    - method: html
+      url: https://www.scotiabank.com/ca/en/about/economics/economics-publications.html
+      link_pattern: /economics-publications/post\.[^/]+\.html$
+  seb:
+    name: SEB
+    region: Europe/Nordics
+    url: https://sebgroup.com/our-offering/reports-and-publications/nordic-outlook-reports
+    more:
+    - https://research.sebgroup.com/mapi/v2/reports
+    render: true
+    routes:
+    - method: json
+      url: https://research.sebgroup.com/mapi/v2/reports
+      item_url: https://research.sebgroup.com/macro-ficc/reports/{articleId}
+  smbc_group:
+    name: SMBC Group (Americas)
+    region: North America
+    url: https://www.smbcgroup.com/americas/analyst-reports
+    routes:
+    - method: html
+      url: https://www.smbcgroup.com/americas/What-We-Do/Macro-Analysis
+      link_pattern: \.pdf
+    enabled: false
+    note: the page answered HTTP 500 (tried in December 2026)
+  standard_chartered:
+    name: Standard Chartered
+    region: Europe/Nordics
+    url: https://www.sc.com/en/news/
+    more:
+    - https://www.sc.com/en/wealth-retail-banking/wealth-solutions/wealth-insights/
+    - https://www.sc.com/en/feed/
+    routes:
+    - method: rss
+      url: https://www.sc.com/en/feed/
+      link_pattern: /en/news/
+  swedbank:
+    name: Swedbank
+    region: Europe/Nordics
+    url: https://www.swedbank.com/corporate/swedbank-research/macro-analysis-and-reports.html
+    render: true
+    routes:
+    - method: html
+      url: https://www.swedbank.com/corporate/swedbank-research/macro-analysis-and-reports.html
+      link_pattern: research\.swedbank\.se/
+    enabled: false
+    note: robots.txt of the report host does not allow it (tried in December 2026)
+  td_economics:
+    name: TD Economics
+    region: North America
+    url: https://economics.td.com/
+    more:
+    - https://economics.td.com/Forecasts
+    - https://economics.td.com/ca-forecast-tables
+    - https://economics.td.com/ca-quarterly-economic-forecast
+    - https://economics.td.com/ca-long-term-forecast
+    routes:
+    - method: html
+      url: https://economics.td.com/Forecasts
+      link_pattern: (?i)economics\.td\.com/(?!forecasts(?:[?#]|$))[^?#]*(forecast|outlook|report)
+  ubs:
+    name: UBS
+    region: Europe/Nordics
+    url: https://www.ubs.com/global/en/wealth-management/insights/chief-investment-office/
+    routes:
+    - method: browser
+      url: https://www.ubs.com/global/en/wealth-management/insights/chief-investment-office/
+      link_pattern: /chief-investment-office/house-view/.*\d{4}
+      rewrite:
+      - ubs\.com/.*/article-adp/([^?]+).*$
+      - ubs.com/\1
+  unicredit:
+    name: UniCredit
+    region: Europe/Nordics
+    url: https://www.the-investment-institute.unicredit.eu/
+    more:
+    - https://www.the-investment-institute.unicredit.eu/en/
+    routes:
+    - method: html
+      url: https://www.the-investment-institute.unicredit.eu/en/
+      link_pattern: research\.unicredit\.eu/DocsKey/.+EXT=pdf|/fileadmin/TheInstitute/.+\.pdf$
+    enabled: false
+    note: refuses automated requests (HTTP 403) (tried in December 2026)
+  uob:
+    name: UOB (United Overseas Bank)
+    region: Asia-Pacific/Australia
+    url: https://www.uob.com.sg/research/index.page
+    more:
+    - https://www.uob.com.sg/assets/web-resources/research/pdf/FX_Int_Rate.pdf
+    routes:
+    - method: html
+      url: https://www.uob.com.sg/research/index.page
+      link_pattern: /assets/web-resources/research/pdf/.+\.pdf$
+  westpac:
+    name: Westpac
+    region: Asia-Pacific/Australia
+    url: https://www.westpaciq.com.au/economics/2026/11/australia-and-nz-weekly-16-november-2026-monday-edition
+    more:
+    - https://www.westpaciq.com.au/economics
+    - https://www.westpaciq.com.au/sitemap.xml
+    pdf_pattern: library\.westpaciq\.com\.au/.+/economics/documents/[^?#]+\.pdf
+    routes:
+    - method: sitemap
+      url: https://www.westpaciq.com.au/sitemap.xml
+      link_pattern: /economics/20\d\d/\d\d/[^/?#]+/?$

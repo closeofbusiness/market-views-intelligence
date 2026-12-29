@@ -1,0 +1,366 @@
+# What a document is about. Several topics can apply to one document.
+# Never reuse a retired id: old documents keep the tag they were given.
+version: 1
+topics:
+  ecb:
+    label: ECB
+    group: monetary_central_banks
+    description: The European Central Bank as an institution — its Governing Council decisions, communication, staff
+      projections and officials' speeches.
+    aliases:
+    - european_central_bank
+    - lagarde
+  eurozone:
+    label: Eurozone economy
+    group: monetary_central_banks
+    description: Euro-area macro conditions — growth, activity, labour markets and member-state divergence, as distinct
+      from ECB policy itself.
+    aliases:
+    - euro_area
+  inflation:
+    label: Inflation
+    group: monetary_central_banks
+    description: Consumer and producer price dynamics, inflation expectations, core versus headline, and disinflation
+      or reflation debates in any economy.
+    aliases:
+    - cpi
+    - disinflation
+  euribor:
+    label: Euribor
+    group: monetary_central_banks
+    description: Euro money-market rates — Euribor, €STR, the front end of the euro curve and what is priced for
+      upcoming ECB meetings.
+    aliases:
+    - estr
+  eur_fx:
+    label: Euro FX
+    group: monetary_central_banks
+    description: The euro's exchange rate as a policy or macro topic — euro strength or weakness broadly, not the
+      EUR/USD pair specifically.
+    aliases:
+    - euro
+  fed_policy:
+    label: Fed policy
+    group: monetary_central_banks
+    description: The Federal Reserve's policy stance and reaction function — cuts, hikes, holds, forward guidance
+      and Fed officials' communication.
+    aliases:
+    - powell
+    - federal_reserve_policy
+  fomc:
+    label: FOMC
+    group: monetary_central_banks
+    description: A specific FOMC meeting, statement, minutes or press conference and the market reaction to it.
+  usd_rates:
+    label: USD rates
+    group: monetary_central_banks
+    description: The US Treasury curve and dollar rates markets — yields, term premium, curve shape and Treasury
+      supply.
+    aliases:
+    - treasuries
+    - us_yields
+  dot_plot:
+    label: Dot plot
+    group: monetary_central_banks
+    description: The FOMC's Summary of Economic Projections and dot plot — the path of rate projections and how
+      markets read them.
+    aliases:
+    - summary_of_economic_projections
+  qe_qt:
+    label: QE / QT
+    group: monetary_central_banks
+    description: Central-bank balance-sheet policy — quantitative easing, quantitative tightening, reserve levels
+      and their market plumbing effects.
+    aliases:
+    - quantitative_easing
+    - quantitative_tightening
+    - balance_sheet
+  oil_supply:
+    label: Oil supply
+    group: energy_commodities
+    description: Crude oil markets — supply, demand, inventories, prices and the physical and geopolitical drivers
+      behind them.
+    aliases:
+    - crude_oil
+    - brent
+    - wti
+  opec:
+    label: OPEC
+    group: energy_commodities
+    description: OPEC and OPEC+ decisions, quotas, compliance and the cartel's influence on oil prices.
+    aliases:
+    - opec_plus
+  energy_capex:
+    label: Energy capex
+    group: energy_commodities
+    description: Investment cycles in energy production and infrastructure — upstream spending, shale economics,
+      grid and generation build-out.
+  lng:
+    label: LNG / natural gas
+    group: energy_commodities
+    description: Natural gas and LNG markets — European and Asian gas prices, storage, export capacity and pipeline
+      politics.
+    aliases:
+    - natural_gas
+    - gas
+  geopolitics:
+    label: Geopolitics
+    group: energy_commodities
+    description: Wars, sanctions, trade conflict, elections and great-power rivalry insofar as they drive markets
+      or the macro outlook.
+    aliases:
+    - geopolitical
+    - tariffs
+    - sanctions
+  eur_usd:
+    label: EUR/USD
+    group: fx
+    description: The EUR/USD currency pair specifically — its level, drivers and forecasts.
+    aliases:
+    - eurusd
+  fx_flows:
+    label: FX flows
+    group: fx
+    description: Currency markets in general — cross-border flows, positioning, intervention and the drivers of
+      major exchange rates beyond a single pair.
+    aliases:
+    - currencies
+    - foreign_exchange
+  em_fx:
+    label: EM FX
+    group: fx
+    description: Emerging-market currencies and local markets — EM central banks, capital flows and country-specific
+      FX stress.
+    aliases:
+    - emerging_markets
+  carry_trade:
+    label: Carry trade
+    group: fx
+    description: Funding-currency carry trades — yen or franc funded positions, their build-up and unwinds.
+    aliases:
+    - carry
+    - yen_carry
+  dollar_index:
+    label: US dollar
+    group: fx
+    description: The US dollar's broad direction — DXY, dollar dominance, reserve-currency debates and dollar liquidity.
+    aliases:
+    - dxy
+    - dollar
+    - usd
+  credit_spreads:
+    label: Credit spreads
+    group: credit
+    description: Corporate credit markets — spread levels and direction, issuance, defaults and the credit cycle.
+    aliases:
+    - corporate_credit
+    - credit_markets
+  ig_hy:
+    label: IG / HY
+    group: credit
+    description: The investment-grade versus high-yield split — relative value, fund flows and quality rotation
+      within corporate bonds.
+    aliases:
+    - high_yield
+    - investment_grade
+  cds:
+    label: CDS
+    group: credit
+    description: Credit default swaps and credit derivatives — single-name and index CDS, basis and hedging.
+    aliases:
+    - credit_default_swaps
+  lev_fin:
+    label: Leveraged finance
+    group: credit
+    description: Leveraged loans, private credit, CLOs and LBO financing — the leveraged end of the credit market.
+    aliases:
+    - leveraged_loans
+    - private_credit
+    - clo
+  bbb_cliff:
+    label: BBB cliff
+    group: credit
+    description: Fallen-angel risk — the BBB-rated cohort, downgrade waves and forced selling at the IG/HY boundary.
+    aliases:
+    - fallen_angels
+  monetary_policy:
+    label: Monetary policy
+    group: monetary_central_banks
+    description: Central-bank policy in general or across several central banks — the global easing or tightening
+      cycle, frameworks and mandates.
+    aliases:
+    - central_bank
+    - central_banking
+  rates:
+    label: Rates
+    group: monetary_central_banks
+    description: Interest-rate markets broadly — bond yields, duration, curves and rate volatility in any currency.
+    aliases:
+    - bonds
+    - yields
+    - bond_market
+  fiscal_policy:
+    label: Fiscal policy
+    group: macro_fiscal
+    description: Government budgets, deficits, debt sustainability, taxation and spending programmes and their market
+      consequences.
+    aliases:
+    - fiscal
+    - deficits
+    - government_debt
+  macro:
+    label: Macro
+    group: macro_fiscal
+    description: The overall economic cycle — growth, recession risk, employment and the cross-asset macro outlook
+      when no more specific tag fits.
+    aliases:
+    - macroeconomics
+    - recession
+  tech:
+    label: Technology
+    group: technology
+    description: The technology sector and technology as an industry theme — semiconductors, software, platforms
+      and tech-company economics, other than AI specifically.
+    aliases:
+    - semiconductors
+    - software
+  commodities:
+    label: Commodities
+    group: commodities
+    description: Commodity markets broadly — metals, agriculture and the commodity supercycle, other than oil, gas
+      or gold specifically.
+    aliases:
+    - metals
+    - copper
+    - agriculture
+  gold:
+    label: Gold
+    group: commodities
+    description: Gold and precious metals — the gold price, central-bank buying, bullion demand and gold as a monetary
+      or hedging asset.
+    aliases:
+    - precious_metals
+    - silver
+  equities:
+    label: Equities
+    group: equities
+    description: Stock markets — index levels, earnings, valuations, sector rotation and the equity outlook.
+    aliases:
+    - stocks
+    - stock_market
+    - sp500
+  volatility:
+    label: Volatility
+    group: equities
+    description: Market volatility and its instruments — VIX, options flows, vol regimes and volatility-driven selling
+      or buying.
+    aliases:
+    - vix
+    - vol
+  positioning:
+    label: Positioning
+    group: equities
+    description: Investor positioning and flows — CTA and systematic exposure, hedge-fund and retail positioning,
+      crowding and sentiment surveys.
+    aliases:
+    - sentiment
+    - cta
+    - crowding
+  crypto:
+    label: Crypto
+    group: digital_assets
+    description: Digital assets as a market and technology — crypto prices, exchanges, regulation of crypto and
+      blockchain adoption, other than bitcoin or stablecoins specifically.
+    aliases:
+    - blockchain
+    - ethereum
+    - defi
+  bitcoin:
+    label: Bitcoin
+    group: digital_assets
+    description: Bitcoin specifically — its price, halving cycles, ETF flows, mining and its role as a macro or
+      reserve asset.
+  stablecoins:
+    label: Stablecoins
+    group: digital_assets
+    description: Stablecoins and tokenised cash — issuers, reserves, regulation and their link to Treasury demand
+      and payments.
+    aliases:
+    - stablecoin
+    - usdt
+    - usdc
+    - tokenised_deposits
+  ai:
+    label: AI
+    group: technology
+    description: Artificial intelligence — models, compute and data-centre build-out, AI companies and the economic
+      and market effects of AI adoption.
+    aliases:
+    - llm
+    - generative_ai
+    - agi
+  treasury:
+    label: Corporate treasury
+    group: corporate_treasury
+    description: The corporate treasury function — funding, hedging, working capital and balance-sheet management
+      from the corporate's side, not the US Treasury market.
+    aliases:
+    - treasurer
+    - corporate_funding
+  cash_management:
+    label: Cash management
+    group: corporate_treasury
+    description: Corporate cash and liquidity management — cash pooling, forecasting, deposits, money-market funds
+      and bank account structures.
+    aliases:
+    - cash_pooling
+  liquidity:
+    label: Liquidity
+    group: corporate_treasury
+    description: Market and funding liquidity conditions — money-market stress, repo, bank reserves and liquidity
+      as a driver of asset prices.
+    aliases:
+    - repo
+    - money_markets
+  payments:
+    label: Payments
+    group: corporate_treasury
+    description: Payments and transaction banking — payment rails, instant payments, cross-border settlement, fintech
+      and CBDC.
+    aliases:
+    - cbdc
+    - transaction_banking
+  banking:
+    label: Banking
+    group: corporate_treasury
+    description: Banks as businesses and as a system — bank earnings, capital, deposits, lending, bank stress and
+      consolidation.
+    aliases:
+    - bank_stress
+    - bank_capital
+  esg:
+    label: ESG
+    group: regulation_sustainability
+    description: ESG investing and disclosure — ESG ratings, sustainable-finance labels, green bonds and the ESG
+      backlash.
+    aliases:
+    - green_bonds
+    - sustainable_finance
+  regulation:
+    label: Regulation
+    group: regulation_sustainability
+    description: Financial regulation and supervision — Basel, capital and liquidity rules, EU and US rule-making
+      and regulatory enforcement.
+    aliases:
+    - basel
+    - supervision
+    - compliance
+  sustainability:
+    label: Sustainability
+    group: regulation_sustainability
+    description: Climate and the energy transition as an economic theme — decarbonisation, transition risk, carbon
+      markets and climate policy.
+    aliases:
+    - climate_change
+    - energy_transition
+    - net_zero
